@@ -14,7 +14,8 @@
  *    de Zweifel revient, le lien « Offres » disparaît du menu et la page
  *    /offres affiche « Aucune offre en cours ».
  *
- *  ▶ Pour LANCER une offre : ajouter un bloc.
+ *  ▶ Pour LANCER une offre : ajouter un bloc, ou retirer les marques de commentaire
+ *    d'une offre conservée plus bas (vitamines / mandarine, Halloween…).
  *    - Offre à scanner en caisse : renseigner `barcode` (+ prix éventuels).
  *    - Offre « affiche » sans code (ex. mandarine offerte) : `poster: true`,
  *      avec `imageWidth` / `imageHeight`, sans `barcode`.
@@ -54,6 +55,9 @@ export interface Promotion {
 }
 
 export const activePromotions: Promotion[] = [
+    /*
+    // --- OFFRE VITAMINES : MANDARINE OFFERTE (Conservée pour l'année prochaine) ---
+    // Pour la relancer : retirer les marques de commentaire autour du bloc. L'affiche /affiche-vitamines.jpg reste dans public/.
     {
         id: 'vitamines',
         title: 'Faites le plein de vitamines !',
@@ -74,6 +78,7 @@ export const activePromotions: Promotion[] = [
             'En ce moment à la Station-Service Maison-Blanche, à Chancy : faites le plein de vitamines ! Pour chaque achat de carburant, une mandarine vous est offerte, à retirer à la caisse du shop.',
         validityNotice: 'Offre ponctuelle, valable en ce moment.',
     },
+    */
     /*
     // --- OFFRE HALLOWEEN (Conservée pour l'année prochaine) ---
     {
