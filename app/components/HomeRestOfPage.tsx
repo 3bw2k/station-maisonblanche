@@ -44,7 +44,7 @@ export default function HomeRestOfPage() {
                             </div>
                             <div>
                                 <h3 className="text-2xl font-medium text-white mb-2">Le Shop</h3>
-                                <p className="text-white/80 text-sm mb-4 line-clamp-2">Épicerie, produits frais et locaux, café chaud. Ouvert tous les jours jusqu’à <span className="text-orange-300 font-semibold">20h30</span>.</p>
+                                <p className="text-white/80 text-sm mb-4">Épicerie, produits frais et locaux, café chaud. Ouvert tous les jours jusqu’à <span className="text-orange-300 font-semibold">20h30</span>.</p>
                                 <Link href="/shop" className="inline-flex items-center text-sm font-medium text-white hover:text-orange-500 transition-colors">
                                     Découvrir les rayons <ArrowRight size={16} className="ml-1 transition-transform group-hover:translate-x-1" />
                                 </Link>
