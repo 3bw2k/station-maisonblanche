@@ -14,6 +14,8 @@ const description =
 export const metadata: Metadata = {
     title,
     description,
+    // Sans offre, la page reste accessible (QR codes imprimés) mais n’est pas proposée à Google.
+    robots: offer ? undefined : { index: false, follow: true },
     openGraph: {
         title: `${title} | Station-Service Maison-Blanche`,
         description,

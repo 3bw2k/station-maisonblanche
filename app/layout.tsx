@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Station-Service Maison-Blanche",
   },
   description:
-    "Station service Shell à Chancy, Genève. Carburants Shell V-Power et diesel 24h/24, épicerie de proximité ouverte 7j/7 de 06h00 à 20h30, centre de lavage haute pression en libre-service et aspirateurs industriels. Attenant au Garage Maison Blanche — même propriétaire.",
+    "Station service Shell à Chancy, Genève. Carburants Shell V-Power et diesel 24/24, épicerie de proximité ouverte 7/7 jusqu'à 20h30, centre de lavage haute pression en libre-service et aspirateur industriel. Attenant au Garage Maison Blanche — même propriétaire.",
   keywords: [
     "station service Chancy",
     "Shell Chancy",
@@ -66,16 +66,16 @@ export const metadata: Metadata = {
     title:
       "Station-Service Maison-Blanche | Shell, Épicerie & Lavage Auto à Chancy (GE)",
     description:
-      "Station service Shell à Chancy, Genève. Carburants 24h/24, épicerie 7j/7 de 06h00 à 20h30, lavage haute pression en libre-service. Attenant au Garage Maison Blanche.",
+      "Station service Shell à Chancy, Genève. Carburants 24/24, épicerie 7/7 jusqu'à 20h30, lavage haute pression en libre-service. Attenant au Garage Maison Blanche.",
     images: [
       {
-        url: "/pompes0.jpg",
+        url: "/og/pompes.jpg",
         width: 1200,
         height: 630,
         alt: "Station-Service Maison-Blanche — pompes Shell à Chancy, Genève",
       },
       {
-        url: "/shop-accueil.jpg",
+        url: "/og/accueil.jpg",
         width: 1200,
         height: 630,
         alt: "Shop et épicerie de la Station-Service Maison-Blanche",
@@ -86,8 +86,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Station-Service Maison-Blanche | Shell, Épicerie & Lavage à Chancy (GE)",
     description:
-      "Carburants Shell 24h/24, épicerie 7j/7, lavage haute pression. Chancy, Genève.",
-    images: ["/pompes0.jpg"],
+      "Carburants Shell 24/24, épicerie 7/7, lavage haute pression. Chancy, Genève.",
+    images: ["/og/pompes.jpg"],
   },
   alternates: {
     canonical: "https://station-maisonblanche.ch",

@@ -70,7 +70,7 @@ export default function FooterStation() {
                     {/* COLONNE 3 : Horaires & Navigation */}
                     <div className="flex flex-col gap-6">
 
-                        {/* Bloc Horaires (100% Été) */}
+                        {/* Bloc Horaires */}
                         <div className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <h3 className="text-lg font-medium text-[--color-brand-dark]">Horaires 7/7</h3>

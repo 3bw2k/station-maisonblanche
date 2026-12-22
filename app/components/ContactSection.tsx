@@ -20,7 +20,7 @@ export default function ContactSection() {
                         Venez nous rendre visite.
                     </h2>
                     <p className="text-slate-500 text-lg max-w-md mx-auto">
-                        Retrouvez-nous facilement à Chancy — ouverts tous les jours de 06h00 à <span className="text-orange-500 font-semibold">20h30</span>.
+                        Retrouvez-nous facilement à Chancy — ouverts tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.
                     </p>
                 </motion.div>
 
@@ -82,14 +82,18 @@ export default function ContactSection() {
                                 <h3 className="text-white font-bold">Horaires d'ouverture</h3>
                             </div>
                             <div className="space-y-3 mb-6">
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-slate-400">Lun – Dim (Shop)</span>
-                                    <span className="text-white font-semibold">06:00 – 20:30</span>
-                                </div>
-                                <div className="border-t border-slate-700 pt-3 flex justify-between text-sm">
-                                    <span className="text-slate-400">Carburant & Lavage</span>
-                                    <span className="text-orange-400 font-bold">24/24</span>
-                                </div>
+                                {[
+                                    ['Shop (Lun–Ven)', '06:00 – 20:30'],
+                                    ['Shop (Samedi)', '07:00 – 20:30'],
+                                    ['Shop (Dimanche)', '07:30 – 20:30'],
+                                    ['Lavage', '06:00 – 22:00'],
+                                    ['Carburant', '24/24'],
+                                ].map(([name, hours]) => (
+                                    <div key={name} className="flex justify-between text-sm">
+                                        <span className="text-slate-400">{name}</span>
+                                        <span className="text-white font-semibold">{hours}</span>
+                                    </div>
+                                ))}
                             </div>
 
                             <a

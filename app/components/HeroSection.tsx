@@ -53,7 +53,7 @@ export default function HeroSection() {
                             transition={{ duration: 0.55, delay: 0.15 }}
                             className="text-lg md:text-xl text-slate-500 max-w-lg mb-8 lg:mb-10 leading-relaxed"
                         >
-                            Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours de 06h00 à <span className="text-orange-500 font-semibold">20h30</span>.
+                            Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.
                         </motion.p>
 
                         {/* CTAs : pleine largeur et empilés sur téléphone, côte à côte dès 640 px */}
@@ -64,7 +64,7 @@ export default function HeroSection() {
                             className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 mb-10 lg:mb-14"
                         >
                             <a
-                                href="https://maps.google.com/?q=Station+Maison-Blanche+Chancy+Geneve"
+                                href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-primary max-sm:w-full max-sm:justify-center"

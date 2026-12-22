@@ -12,7 +12,7 @@ export default function JsonLd() {
         image: "https://station-maisonblanche.ch/shop-accueil.jpg",
         logo: "https://station-maisonblanche.ch/logo-station.png",
         description:
-            "Station service Shell à Chancy, Genève. Carburants Shell V-Power et diesel 24h/24, épicerie de proximité ouverte 7j/7 de 06h00 à 20h30, lavage haute pression en libre-service et aspirateurs industriels. Même propriétaire que le Garage Maison Blanche attenant.",
+            "Station service Shell à Chancy, Genève. Carburants Shell V-Power et diesel 24/24, épicerie de proximité ouverte 7/7 jusqu'à 20h30, lavage haute pression en libre-service et aspirateur industriel. Même propriétaire que le Garage Maison Blanche attenant.",
         priceRange: "€€",
         currenciesAccepted: "CHF, EUR",
         paymentAccepted: "Cartes bancaires, TWINT, Espèces",
@@ -65,7 +65,7 @@ export default function JsonLd() {
                 ],
                 opens: "00:00",
                 closes: "23:59",
-                description: "Pompes à carburant (24h/24)",
+                description: "Pompes à carburant (24/24)",
             },
             {
                 "@type": "OpeningHoursSpecification",
@@ -126,7 +126,7 @@ export default function JsonLd() {
                         "@type": "Service",
                         name: "Carburants Shell",
                         description:
-                            "Essence Sans-Plomb, Diesel et Shell V-Power disponibles 24h/24 via terminaux de paiement automatiques.",
+                            "Essence Sans-Plomb, Diesel et Shell V-Power disponibles 24/24 via terminaux de paiement automatiques.",
                     },
                 },
                 {
@@ -135,7 +135,7 @@ export default function JsonLd() {
                         "@type": "Service",
                         name: "Épicerie de proximité",
                         description:
-                            "Produits frais, café, viennoiseries, snacks, boissons, journaux. Ouvert 7j/7.",
+                            "Produits frais, café, viennoiseries, snacks, boissons, journaux. Ouvert 7/7.",
                     },
                 },
                 {
@@ -144,14 +144,14 @@ export default function JsonLd() {
                         "@type": "Service",
                         name: "Lavage haute pression",
                         description:
-                            "1 piste haute pression en libre-service avec 6 programmes. Ouvert de 06h à 22h.",
+                            "1 piste haute pression en libre-service avec 6 programmes. Ouvert de 06h00 à 22h00.",
                     },
                 },
                 {
                     "@type": "Offer",
                     itemOffered: {
                         "@type": "Service",
-                        name: "Aspirateurs industriels",
+                        name: "Aspirateur industriel",
                         description:
                             "1 poste d'aspiration abrité avec puissance industrielle pour l'intérieur des véhicules.",
                     },

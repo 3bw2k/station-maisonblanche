@@ -5,10 +5,12 @@ import { motion } from 'framer-motion';
 
 const OpenStatus = () => {
     const [isOpen, setIsOpen] = useState<boolean | null>(null);
+    const [todayHours, setTodayHours] = useState('');
 
     useEffect(() => {
         const checkStatus = () => {
-            const now = new Date();
+            // Heure de la station, pas celle du visiteur
+            const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Zurich' }));
             const day = now.getDay();
             const hour = now.getHours();
             const minutes = now.getMinutes();
@@ -23,6 +25,7 @@ const OpenStatus = () => {
 
             const open = currentTimeInMinutes >= openTime && currentTimeInMinutes < closeTime;
             setIsOpen(open);
+            setTodayHours(`${String(Math.floor(openTime / 60)).padStart(2, '0')}:${String(openTime % 60).padStart(2, '0')}–20:30`);
         };
 
         checkStatus();
@@ -52,7 +55,7 @@ const OpenStatus = () => {
             </span>
             <div className="h-3 w-px bg-gray-200 mx-1" />
             <span className="text-[11px] font-medium text-gray-400 font-mono">
-                06:00–20:30
+                {todayHours}
             </span>
         </div>
     );

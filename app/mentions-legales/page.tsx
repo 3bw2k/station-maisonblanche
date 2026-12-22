@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Mentions Légales | Station-Service Maison-Blanche",
+    title: "Mentions Légales",
     description: "Mentions légales et informations de contact de la Station-Service Maison-Blanche SA, située à Chancy (Genève).",
     robots: {
         index: false,

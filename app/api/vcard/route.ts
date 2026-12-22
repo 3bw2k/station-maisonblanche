@@ -18,8 +18,8 @@ export async function GET() {
             'BEGIN:VCARD',
             'VERSION:3.0',
             'N:;;;;',
-            'FN:Station Service Maison-Blanche',
-            'ORG:Station Service Maison-Blanche',
+            'FN:Station-Service Maison-Blanche',
+            'ORG:Station-Service Maison-Blanche',
             'X-ABShowAs:COMPANY',
             'TEL;TYPE=WORK,VOICE;TYPE=PREF:+41227561522',
             'EMAIL;TYPE=WORK,INTERNET:contact@station-maisonblanche.ch',
@@ -31,7 +31,7 @@ export async function GET() {
             'ADR;TYPE=WORK,POSTAL,PARCEL:;;Route de Chancy 500;Chancy;GE;1284;Suisse',
             'LABEL;TYPE=WORK,POSTAL,PARCEL:Route de Chancy 500\\n1284 Chancy\\nSuisse',
             'GEO:46.1566898;5.9874275',
-            'NOTE:Station-Service Maison-Blanche\\nShop: 7/7\\nCarburant: 7/7\\nLavage: 6h00 - 22h00',
+            'NOTE:Station-Service Maison-Blanche\\nShop: 7/7\\nCarburant: 24/24\\nLavage: 6h00 - 22h00',
         ];
 
         if (photoBase64) {

@@ -31,8 +31,8 @@ const services = [
         icon: Droplets,
         tag: 'Libre-service',
         title: 'Lavage Auto',
-        desc: 'Piste haute pression en libre-service et aspirateurs puissants disponibles sur place.',
-        features: ['Haute pression', 'Mousse active', 'Rince-cire', 'Aspirateurs'],
+        desc: 'Piste haute pression en libre-service et aspirateur puissant disponibles sur place.',
+        features: ['Haute pression', 'Mousse active', 'Rince-cire', 'Aspirateur'],
         href: '/lavage',
         accent: '#0ea5e9',
         bgAccent: 'rgba(14,165,233,0.08)',
@@ -138,7 +138,7 @@ export default function ServicesSection() {
                     <div className="flex items-center gap-6">
                         <div className="text-center">
                             <p className="text-4xl font-black text-orange-400">06:00</p>
-                            <p className="text-slate-500 text-xs mt-1 uppercase tracking-wider">Ouverture</p>
+                            <p className="text-slate-500 text-xs mt-1 uppercase tracking-wider">Ouverture en semaine</p>
                         </div>
                         <div className="h-px w-12 bg-slate-700" />
                         <div className="text-center">
@@ -157,8 +157,8 @@ export default function ServicesSection() {
                     className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-6"
                 >
                     {[
-                        { val: '24h/24', label: 'Carburant disponible' },
-                        { val: '7j/7', label: 'Shop ouvert' },
+                        { val: '24/24', label: 'Carburant disponible' },
+                        { val: '7/7', label: 'Shop ouvert' },
                         { val: '3', label: 'Services sur place' },
                         { val: '100%', label: 'Enseigne Shell certifiée' },
                     ].map((item) => (

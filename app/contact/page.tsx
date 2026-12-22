@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         url: "https://station-maisonblanche.ch/contact",
         images: [
             {
-                url: "/devanture.jpeg",
+                url: "/og/devanture.jpg",
                 width: 1200,
                 height: 630,
                 alt: "Station-Service Maison-Blanche vue extérieure, Route de Chancy 500, Chancy",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
         title: "Contact & Accès | Station-Service Maison-Blanche — Chancy, Genève",
         description:
             "Route de Chancy 500, 1284 Chancy. Tél: +41 22 756 15 22.",
-        images: ["/devanture.jpeg"],
+        images: ["/og/devanture.jpg"],
     },
     alternates: {
         canonical: "https://station-maisonblanche.ch/contact",

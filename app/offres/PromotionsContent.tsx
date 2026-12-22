@@ -62,7 +62,7 @@ function PromotionsInner() {
 
     // Le texte d'introduction ne parle de « coupon » que s'il y en a un.
     // Une offre sans code-barres (ex. mandarine offerte) n'a pas de coupon à présenter.
-    const hasCoupons = activePromotions.length === 0 || activePromotions.some((p) => p.barcode);
+    const hasCoupons = activePromotions.some((p) => p.barcode);
 
     return (
         <main className="min-h-screen bg-slate-50 pt-20 sm:pt-24 md:pt-24 pb-24">
@@ -76,10 +76,12 @@ function PromotionsInner() {
                     className="max-w-3xl mb-12"
                 >
                     <h1 className="text-4xl md:text-6xl font-medium text-[--color-brand-dark] tracking-tight mb-6">
-                        Nos offres <span className="text-orange-500">du moment.</span>
+                        Nos offres{activePromotions.length > 0 && <> <span className="text-orange-500">du moment.</span></>}
                     </h1>
                     <p className="text-xl text-slate-500 leading-relaxed">
-                        {hasCoupons
+                        {activePromotions.length === 0
+                            ? 'Les offres de la station s’affichent ici dès qu’il y en a une.'
+                            : hasCoupons
                             ? 'Profitez de nos offres exclusives en boutique. Présentez simplement votre coupon digital lors de votre passage en caisse à la station.'
                             : 'Profitez de nos offres du moment, directement à la Station-Service Maison-Blanche.'}
                     </p>

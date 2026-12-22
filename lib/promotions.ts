@@ -63,7 +63,7 @@ export const activePromotions: Promotion[] = [
         title: 'Faites le plein de vitamines !',
         subtitle: '…et le plein de carburant',
         description:
-            'En ce moment, pour chaque achat de carburant, une mandarine vous est offerte. À retirer à la caisse du shop, ouvert tous les jours de 06h00 à 20h30.',
+            'En ce moment, pour chaque achat de carburant, une mandarine vous est offerte. À retirer à la caisse du shop, ouvert tous les jours jusqu’à 20h30.',
         badge: 'En ce moment',
         category: 'shop',
         imageSrc: '/affiche-vitamines.jpg',

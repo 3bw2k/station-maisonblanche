@@ -44,7 +44,7 @@ export default function HomeRestOfPage() {
                             </div>
                             <div>
                                 <h3 className="text-2xl font-medium text-white mb-2">Le Shop</h3>
-                                <p className="text-white/80 text-sm mb-4 line-clamp-2">Épicerie, produits frais et locaux, café chaud. Ouvert de 06h00 à <span className="text-orange-300 font-semibold">20h30</span> tous les jours.</p>
+                                <p className="text-white/80 text-sm mb-4 line-clamp-2">Épicerie, produits frais et locaux, café chaud. Ouvert tous les jours jusqu’à <span className="text-orange-300 font-semibold">20h30</span>.</p>
                                 <Link href="/shop" className="inline-flex items-center text-sm font-medium text-white hover:text-orange-500 transition-colors">
                                     Découvrir les rayons <ArrowRight size={16} className="ml-1 transition-transform group-hover:translate-x-1" />
                                 </Link>
@@ -97,7 +97,7 @@ export default function HomeRestOfPage() {
                         transition={{ delay: 0.3 }}
                         className="relative h-[380px] rounded-[2rem] overflow-hidden group shadow-sm text-white"
                     >
-                        <Image src="/lavage.jpeg" alt="Pistes de lavage haute pression en libre-service, Station-Service Maison-Blanche Chancy" fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 33vw" />
+                        <Image src="/lavage.jpeg" alt="Piste de lavage haute pression en libre-service, Station-Service Maison-Blanche Chancy" fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 33vw" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
 
                         <div className="relative z-10 h-full p-8 flex flex-col justify-between">
@@ -106,7 +106,7 @@ export default function HomeRestOfPage() {
                             </div>
                             <div>
                                 <h3 className="text-2xl font-medium mb-2">Lavage Auto</h3>
-                                <p className="text-white/80 text-sm mb-4">Pistes haute pression et aspirateurs industriels pour faire briller votre véhicule en quelques minutes.</p>
+                                <p className="text-white/80 text-sm mb-4">Piste haute pression et aspirateur industriel pour faire briller votre véhicule en quelques minutes.</p>
                                 <Link href="/lavage" className="inline-flex items-center text-sm font-medium text-white hover:text-orange-500 transition-colors">
                                     Voir les installations <ArrowRight size={16} className="ml-1 transition-transform group-hover:translate-x-1" />
                                 </Link>

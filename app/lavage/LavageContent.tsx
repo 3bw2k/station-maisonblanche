@@ -45,7 +45,7 @@ export default function LavageContent() {
                     <motion.div variants={itemVariants} className="relative md:col-span-2 md:row-span-2 rounded-[2rem] overflow-hidden shadow-sm group h-64 md:h-auto">
                         <Image
                             src={lavage}
-                            alt="Pistes de lavage haute pression en libre-service à la Station-Service Maison-Blanche, Chancy, Genève"
+                            alt="Piste de lavage haute pression en libre-service à la Station-Service Maison-Blanche, Chancy, Genève"
                             fill
                             className="object-cover transition-transform duration-700 group-hover:scale-105"
                             priority
@@ -101,7 +101,7 @@ export default function LavageContent() {
                     <motion.div variants={itemVariants} className="relative md:col-span-2 md:row-span-2 rounded-[2rem] overflow-hidden shadow-sm group h-64 md:h-auto">
                         <Image
                             src="/aspirateur.jpeg"
-                            alt="Zone aspirateurs industriels couverte, Station-Service Maison-Blanche Chancy"
+                            alt="Zone aspirateur industriel couverte, Station-Service Maison-Blanche Chancy"
                             fill
                             className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
@@ -118,7 +118,7 @@ export default function LavageContent() {
                             <Zap size={24} className="text-orange-500" />
                         </div>
                         <div>
-                            <h3 className="text-xl font-medium text-[--color-brand-dark] mb-1">Aspirateurs</h3>
+                            <h3 className="text-xl font-medium text-[--color-brand-dark] mb-1">Aspirateur</h3>
                             <p className="text-slate-500 text-sm">Puissance d&apos;aspiration industrielle pour un intérieur impeccable.</p>
                         </div>
                     </motion.div>
