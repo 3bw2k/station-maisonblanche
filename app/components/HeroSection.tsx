@@ -18,7 +18,7 @@ const stats = [
  * puis le titre, le texte, les boutons et les chiffres clés, comme sur grand écran. L'ordre dans le
  * code reste « texte puis photo » (lecture, SEO) : seul l'ordre visuel change (`order-first`).
  */
-export default function HeroSection() {
+export default function HeroSection({ winter }: { winter: boolean }) {
     return (
         <section className="relative pt-0 lg:pt-24 pb-12 lg:pb-20 overflow-hidden bg-white">
             {/* Dégradé chaleureux d'automne subtil */}
@@ -103,7 +103,7 @@ export default function HeroSection() {
                     >
                         <div className="relative w-full overflow-hidden lg:rounded-2xl aspect-[4/3] sm:aspect-auto sm:h-[400px] md:h-[440px] lg:h-[520px] shadow-xl lg:shadow-2xl">
                             <Image
-                                src="/shop-accueil.jpg"
+                                src={winter ? '/shop-accueil-hiver.jpg' : '/shop-accueil.jpg'}
                                 alt="Shop et épicerie de proximité à la Station-Service Maison-Blanche, Chancy, Genève"
                                 fill
                                 className="object-cover hero-zoom"
