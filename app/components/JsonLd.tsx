@@ -1,3 +1,5 @@
+import { holidayDays } from '@/lib/holiday-hours';
+
 export default function JsonLd() {
     const gasStationSchema = {
         "@context": "https://schema.org",
@@ -81,6 +83,14 @@ export default function JsonLd() {
                 description: "Centre de lavage",
             },
         ],
+        // Jours de fête (voir lib/holiday-hours.ts) : priment sur les horaires ci-dessus aux dates indiquées.
+        specialOpeningHoursSpecification: holidayDays.map((day) => ({
+            "@type": "OpeningHoursSpecification",
+            opens: day.opens,
+            closes: day.closes,
+            validFrom: day.date,
+            validThrough: day.date,
+        })),
         sameAs: [
             "https://www.facebook.com/profile.php?id=61580606409294",
             "https://www.instagram.com/station_maisonblanche",
