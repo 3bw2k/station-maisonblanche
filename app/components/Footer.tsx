@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { MapPin, Phone, Mail, ArrowRight, Facebook, Instagram } from 'lucide-react';
 import { activePromotions } from '@/lib/promotions';
+import HolidayHours from '@/app/components/HolidayHours';
 export default function FooterStation() {
     const currentYear = new Date().getFullYear();
     const pathname = usePathname();
@@ -74,6 +75,7 @@ export default function FooterStation() {
                             <div className="flex items-center gap-2 mb-4">
                                 <h3 className="text-lg font-medium text-[--color-brand-dark]">Horaires 7/7</h3>
                             </div>
+                            <HolidayHours />
                             <div className="space-y-1.5">
                                 <div className="flex justify-between items-center py-1">
                                     <span className="text-slate-500">Shop (Lun–Ven)</span>

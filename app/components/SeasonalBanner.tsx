@@ -6,10 +6,12 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, X } from 'lucide-react';
 import { activePromotions } from '@/lib/promotions';
+import { shortRange, upcomingHolidayDays } from '@/lib/holiday-hours';
 
 /**
  * Bande d'annonce sous la barre de navigation (visible sur toutes les pages).
  *
+ * - Pendant les fêtes (voir lib/holiday-hours.ts), les horaires du shop passent avant tout, sans croix.
  * - S'il y a une offre en cours (voir lib/promotions.ts), elle est annoncée ici.
  * - Sinon, on retrouve l'annonce habituelle : les chips Zweifel « Aromat ».
  *
@@ -76,12 +78,32 @@ function getAnnouncement(): Announcement {
 }
 
 const ANNOUNCEMENT = getAnnouncement();
+const HOLIDAYS = upcomingHolidayDays();
+
+/** Un jour = une date et ses heures, bien séparées. Petit écran : titre puis colonnes ; grand écran : une seule ligne. */
+function HolidayStrip() {
+    return (
+        <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-8">
+            <p className="font-semibold text-orange-300 text-xs lg:text-sm">
+                <span aria-hidden="true">🎄 </span>Horaires des fêtes au shop
+            </p>
+            <ul className="flex justify-center divide-x divide-white/25">
+                {HOLIDAYS.map((day) => (
+                    <li key={day.date} className="flex flex-col lg:flex-row items-center lg:gap-2 px-3 min-[360px]:px-4 lg:px-6 whitespace-nowrap">
+                        <span className="text-xs lg:text-sm text-amber-100/90">{day.short}</span>
+                        <span className="text-sm font-bold text-white">{shortRange(day)}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
 
 export default function SeasonalBanner() {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-        if (ANNOUNCEMENT.closable) {
+        if (!HOLIDAYS.length && ANNOUNCEMENT.closable) {
             try {
                 if (localStorage.getItem(ANNOUNCEMENT.storageKey)) return;
             } catch {
@@ -110,42 +132,44 @@ export default function SeasonalBanner() {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: 'easeInOut' }}
                     className="overflow-hidden bg-gradient-to-r from-stone-900 via-orange-950 to-stone-900 text-amber-100 border-t border-orange-500/25 shadow-md relative z-50 select-none"
-                    aria-label={ANNOUNCEMENT.ariaLabel}
+                    aria-label={HOLIDAYS.length ? 'Horaires des fêtes' : ANNOUNCEMENT.ariaLabel}
                 >
-                    <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
-                        {/* Message central cliquable */}
-                        <div className="flex-1 min-w-0 flex items-center justify-center gap-2 text-center whitespace-nowrap">
-                            {ANNOUNCEMENT.icon}
-                            <span className="text-orange-300 font-semibold hidden sm:inline">
-                                {ANNOUNCEMENT.label}
-                            </span>
-                            <span className="min-w-0 truncate text-[11px] min-[360px]:text-xs font-semibold text-white tracking-tight sm:hidden">
-                                {ANNOUNCEMENT.textShort}
-                            </span>
-                            <span className="font-semibold text-white tracking-tight hidden sm:inline">
-                                {ANNOUNCEMENT.textLong}
-                            </span>
-                            <Link
-                                href={ANNOUNCEMENT.href}
-                                className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300 font-semibold underline underline-offset-4 ml-1.5 transition-colors group cursor-pointer shrink-0"
-                            >
-                                <span className="sm:hidden max-[339px]:hidden">{ANNOUNCEMENT.linkLabelShort ?? ANNOUNCEMENT.linkLabel}</span>
-                                <span className="hidden sm:inline">{ANNOUNCEMENT.linkLabel}</span>
-                                <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
-                            </Link>
-                        </div>
+                    {HOLIDAYS.length ? <HolidayStrip /> : (
+                        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+                            {/* Message central cliquable */}
+                            <div className="flex-1 min-w-0 flex items-center justify-center gap-2 text-center whitespace-nowrap">
+                                {ANNOUNCEMENT.icon}
+                                <span className="text-orange-300 font-semibold hidden sm:inline">
+                                    {ANNOUNCEMENT.label}
+                                </span>
+                                <span className="min-w-0 truncate text-[11px] min-[360px]:text-xs font-semibold text-white tracking-tight sm:hidden">
+                                    {ANNOUNCEMENT.textShort}
+                                </span>
+                                <span className="font-semibold text-white tracking-tight hidden sm:inline">
+                                    {ANNOUNCEMENT.textLong}
+                                </span>
+                                <Link
+                                    href={ANNOUNCEMENT.href}
+                                    className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300 font-semibold underline underline-offset-4 ml-1.5 transition-colors group cursor-pointer shrink-0"
+                                >
+                                    <span className="sm:hidden max-[339px]:hidden">{ANNOUNCEMENT.linkLabelShort ?? ANNOUNCEMENT.linkLabel}</span>
+                                    <span className="hidden sm:inline">{ANNOUNCEMENT.linkLabel}</span>
+                                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                                </Link>
+                            </div>
 
-                        {/* Bouton fermeture discret (uniquement pour les annonces qui peuvent se fermer) */}
-                        {ANNOUNCEMENT.closable && (
-                            <button
-                                onClick={handleDismiss}
-                                className="p-1 rounded-full text-amber-200/60 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
-                                aria-label="Fermer l'annonce"
-                            >
-                                <X size={14} />
-                            </button>
-                        )}
-                    </div>
+                            {/* Bouton fermeture discret (uniquement pour les annonces qui peuvent se fermer) */}
+                            {ANNOUNCEMENT.closable && (
+                                <button
+                                    onClick={handleDismiss}
+                                    className="p-1 rounded-full text-amber-200/60 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+                                    aria-label="Fermer l'annonce"
+                                >
+                                    <X size={14} />
+                                </button>
+                            )}
+                        </div>
+                    )}
                 </motion.aside>
             )}
         </AnimatePresence>
