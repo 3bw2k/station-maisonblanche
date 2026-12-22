@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import JsonLd from "@/app/components/JsonLd";
-import AutumnLeaves from "@/app/components/AutumnLeaves";
+import SeasonalSky from "@/app/components/SeasonalSky";
 import MobileContactBar from "@/app/components/MobileContactBar";
 import OfferCard from "@/app/components/OfferCard";
 import "./globals.css";
@@ -107,7 +107,8 @@ export default function RootLayout({
         <JsonLd />
 
         <Header />
-        <AutumnLeaves />
+        {/* Neige en hiver, feuilles en automne */}
+        <SeasonalSky />
         <main className="flex-1">{children}</main>
         <Footer />
 
