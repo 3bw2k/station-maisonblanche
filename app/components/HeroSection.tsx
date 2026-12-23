@@ -1,5 +1,3 @@
-'use client';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
@@ -30,11 +28,9 @@ export default function HeroSection({ winter }: { winter: boolean }) {
                     {/* Left — text content (sur mobile : sous la photo et ses cartes flottantes) */}
                     <div className="pt-7 lg:pt-0">
                         {/* Headline */}
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.55, delay: 0.05 }}
-                            className="text-4xl md:text-6xl font-medium text-[--color-brand-dark] leading-[1.05] tracking-tight mb-6"
+                        <h1
+                            style={{ animationDelay: '50ms' }}
+                            className="hero-up text-4xl md:text-6xl font-medium text-[--color-brand-dark] leading-[1.05] tracking-tight mb-6"
                         >
                             Votre station{' '}
                             <span className="relative inline-block">
@@ -45,23 +41,19 @@ export default function HeroSection({ winter }: { winter: boolean }) {
                                 />
                             </span>
                             {' '}à Chancy.
-                        </motion.h1>
+                        </h1>
 
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.55, delay: 0.15 }}
-                            className="text-lg md:text-xl text-slate-500 max-w-lg mb-8 lg:mb-10 leading-relaxed"
+                        <p
+                            style={{ animationDelay: '150ms' }}
+                            className="hero-up text-lg md:text-xl text-slate-500 max-w-lg mb-8 lg:mb-10 leading-relaxed"
                         >
                             Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.
-                        </motion.p>
+                        </p>
 
                         {/* CTAs : pleine largeur et empilés sur téléphone, côte à côte dès 640 px */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.55, delay: 0.25 }}
-                            className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 mb-10 lg:mb-14"
+                        <div
+                            style={{ animationDelay: '250ms' }}
+                            className="hero-up flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 mb-10 lg:mb-14"
                         >
                             <a
                                 href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
@@ -76,14 +68,12 @@ export default function HeroSection({ winter }: { winter: boolean }) {
                                 Nos services
                                 <ArrowRight size={18} />
                             </Link>
-                        </motion.div>
+                        </div>
 
                         {/* Stats strip */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.6, delay: 0.4 }}
-                            className="border-t border-slate-200 pt-8 grid grid-cols-2 gap-6"
+                        <div
+                            style={{ animationDelay: '400ms' }}
+                            className="hero-up border-t border-slate-200 pt-8 grid grid-cols-2 gap-6"
                         >
                             {stats.map((s) => (
                                 <div key={s.label} className="text-center lg:text-left">
@@ -91,15 +81,12 @@ export default function HeroSection({ winter }: { winter: boolean }) {
                                     <p className="text-sm text-slate-500 mt-1">{s.label}</p>
                                 </div>
                             ))}
-                        </motion.div>
+                        </div>
                     </div>
 
                     {/* Right — shop image. Mobile/tablette : en premier, pleine largeur, collée sous l'en-tête */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.65, delay: 0.2 }}
-                        className="relative order-first lg:order-none -mx-6 lg:mx-0"
+                    <div
+                        className="hero-photo relative order-first lg:order-none -mx-6 lg:mx-0"
                     >
                         <div className="relative w-full overflow-hidden lg:rounded-2xl aspect-[4/3] sm:aspect-auto sm:h-[400px] md:h-[440px] lg:h-[520px] shadow-xl lg:shadow-2xl">
                             <Image
@@ -116,7 +103,7 @@ export default function HeroSection({ winter }: { winter: boolean }) {
                                 Chancy, Genève
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>

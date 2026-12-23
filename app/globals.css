@@ -193,6 +193,22 @@ body {
 }
 
 /* ─────────────────────────────────────────────
+   Haut de l'accueil : apparition en CSS, pour ne pas attendre les scripts
+───────────────────────────────────────────── */
+@keyframes hero-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-left {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-up { animation: hero-up 0.55s ease-out both; }
+/* Sur téléphone, la photo est là tout de suite (elle n'a que son léger zoom). */
+@media (min-width: 1024px) { .hero-photo { animation: hero-left 0.65s ease-out 0.2s both; } }
+@media (prefers-reduced-motion: reduce) { .hero-up, .hero-photo { animation: none; } }
+
+/* ─────────────────────────────────────────────
    Accueil mobile : léger zoom d'arrivée sur la photo du shop
 ───────────────────────────────────────────── */
 @keyframes hero-zoom {
