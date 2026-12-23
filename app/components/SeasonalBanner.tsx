@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, X } from 'lucide-react';
 import { activePromotions } from '@/lib/promotions';
@@ -13,10 +12,10 @@ import { shortRange, upcomingHolidayDays } from '@/lib/holiday-hours';
  *
  * - Pendant les fêtes (voir lib/holiday-hours.ts), les horaires du shop passent avant tout, sans croix.
  * - S'il y a une offre en cours (voir lib/promotions.ts), elle est annoncée ici.
- * - Sinon, on retrouve l'annonce habituelle : les chips Zweifel « Aromat ».
+ * - Sinon, pas de bande. (L'annonce Zweifel est gardée en commentaire ci-dessous.)
  *
- * Fermeture : l'offre en cours n'a PAS de croix (elle reste affichée en permanence). L'annonce
- * Zweifel, elle, se ferme avec la croix et ne revient plus (mémorisé dans le navigateur).
+ * Fermeture : l'offre en cours n'a PAS de croix (elle reste affichée en permanence). Une annonce
+ * « closable » se ferme avec la croix et ne revient plus (mémorisé dans le navigateur).
  */
 
 interface Announcement {
@@ -34,29 +33,31 @@ interface Announcement {
     closable: boolean;
 }
 
-const ZWEIFEL: Announcement = {
-    storageKey: 'banner_zweifel_aromat_dismissed',
-    ariaLabel: 'Annonce nouveauté shop',
-    icon: (
-        <Image
-            src="/zweifel-logo.svg"
-            alt="Logo Zweifel"
-            width={18}
-            height={18}
-            className="rounded-full object-contain shrink-0"
-        />
-    ),
-    label: 'Exclusivité au Shop :',
-    textLong: 'Les célèbres chips Zweifel « Aromat » sont de retour !',
-    textShort: 'Zweifel « Aromat » de retour !',
-    href: '/shop#zweifel',
-    linkLabel: 'Découvrir',
-    closable: true,
-};
+// Annonce Zweifel « Aromat », retirée pour 2027. Pour la remettre : décommenter ce bloc et l'import
+// « Image » de next/image, puis le renvoyer à la place de « null » dans getAnnouncement().
+// const ZWEIFEL: Announcement = {
+//     storageKey: 'banner_zweifel_aromat_dismissed',
+//     ariaLabel: 'Annonce nouveauté shop',
+//     icon: (
+//         <Image
+//             src="/zweifel-logo.svg"
+//             alt="Logo Zweifel"
+//             width={18}
+//             height={18}
+//             className="rounded-full object-contain shrink-0"
+//         />
+//     ),
+//     label: 'Exclusivité au Shop :',
+//     textLong: 'Les célèbres chips Zweifel « Aromat » sont de retour !',
+//     textShort: 'Zweifel « Aromat » de retour !',
+//     href: '/shop#zweifel',
+//     linkLabel: 'Découvrir',
+//     closable: true,
+// };
 
-function getAnnouncement(): Announcement {
+function getAnnouncement(): Announcement | null {
     const promo = activePromotions.find((p) => p.bannerText);
-    if (!promo || !promo.bannerText) return ZWEIFEL;
+    if (!promo || !promo.bannerText) return null;
 
     return {
         storageKey: `banner_promo_${promo.id}_dismissed`,
@@ -101,7 +102,7 @@ export default function SeasonalBanner() {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-        if (!HOLIDAYS.length && ANNOUNCEMENT.closable) {
+        if (!HOLIDAYS.length && ANNOUNCEMENT?.closable) {
             try {
                 if (localStorage.getItem(ANNOUNCEMENT.storageKey)) return;
             } catch {
@@ -112,7 +113,11 @@ export default function SeasonalBanner() {
         return () => clearTimeout(timer);
     }, []);
 
+    // Ni fêtes ni offre : rien à annoncer.
+    if (!HOLIDAYS.length && !ANNOUNCEMENT) return null;
+
     const handleDismiss = () => {
+        if (!ANNOUNCEMENT) return;
         setIsVisible(false);
         try {
             localStorage.setItem(ANNOUNCEMENT.storageKey, 'true');
@@ -129,10 +134,10 @@ export default function SeasonalBanner() {
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: 'easeInOut' }}
-                    className={`overflow-hidden relative z-50 select-none ${HOLIDAYS.length ? 'bg-[var(--color-brand-orange)] text-white' : 'bg-gradient-to-r from-stone-900 via-orange-950 to-stone-900 text-amber-100 border-t border-orange-500/25 shadow-md'}`}
-                    aria-label={HOLIDAYS.length ? 'Horaires des fêtes' : ANNOUNCEMENT.ariaLabel}
+                    className={`overflow-hidden relative z-50 select-none ${HOLIDAYS.length ? 'bg-orange-700 text-white' : 'bg-gradient-to-r from-stone-900 via-orange-950 to-stone-900 text-amber-100 border-t border-orange-500/25 shadow-md'}`}
+                    aria-label={HOLIDAYS.length ? 'Horaires des fêtes' : ANNOUNCEMENT?.ariaLabel}
                 >
-                    {HOLIDAYS.length ? <HolidayStrip /> : (
+                    {HOLIDAYS.length || !ANNOUNCEMENT ? <HolidayStrip /> : (
                         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
                             {/* Message central cliquable */}
                             <div className="flex-1 min-w-0 flex items-center justify-center gap-2 text-center whitespace-nowrap">
