@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { holidayDays, hourLabel } from '@/lib/holiday-hours';
 
 /*
- * Shop ouvert ou fermé, à l'heure de Genève (et non à celle du visiteur).
+ * Shop ouvert (point vert) ou prochaine ouverture, à l'heure de Genève (et non à celle du visiteur).
  * Il ne s'agit que du shop : les pompes, elles, fonctionnent 24h/24.
  */
 
@@ -26,10 +26,10 @@ function shopStatus(now: Date = new Date()): string {
     const { opens, closes } = hoursOf(date);
 
     // Les heures « HH:MM » se comparent comme du texte.
-    if (time < opens) return `Shop fermé, ouvre à ${hourLabel(opens)}`;
+    if (time < opens) return `Ouvre à ${hourLabel(opens)}`;
     if (time < closes) return `Shop ouvert jusqu’à ${hourLabel(closes)}`;
     const tomorrow = new Date(Date.parse(`${date}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
-    return `Shop fermé, ouvre demain à ${hourLabel(hoursOf(tomorrow).opens)}`;
+    return `Ouvre demain à ${hourLabel(hoursOf(tomorrow).opens)}`;
 }
 
 const everyHalfMinute = (refresh: () => void) => {
@@ -44,7 +44,7 @@ export default function OpenStatus() {
 
     return (
         <span className="flex h-4 items-center gap-1.5 whitespace-nowrap text-xs font-normal text-gray-600">
-            {status && <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${open ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />}
+            {open && <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-green-500 animate-pulse" />}
             {status}
         </span>
     );
