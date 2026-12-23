@@ -26,7 +26,7 @@ export default function LavageContent() {
                         Faites briller votre véhicule <span className="text-orange-500">en quelques minutes.</span>
                     </h1>
                     <p className="text-xl text-slate-500">
-                        Une piste haute pression et aspirateur. Tout l&apos;équipement nécessaire pour un nettoyage impeccable, intérieur comme extérieur.
+                        Une piste haute pression et un aspirateur. Tout l&apos;équipement nécessaire pour un nettoyage impeccable, intérieur comme extérieur.
                     </p>
                 </motion.div>
 

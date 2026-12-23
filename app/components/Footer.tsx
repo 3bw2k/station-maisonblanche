@@ -1,11 +1,15 @@
 "use client";
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useSyncExternalStore } from 'react';
 import { MapPin, Phone, Mail, ArrowRight, Facebook, Instagram } from 'lucide-react';
 import { activePromotions } from '@/lib/promotions';
 import HolidayHours from '@/app/components/HolidayHours';
+const noSubscription = () => () => {};
+
 export default function FooterStation() {
-    const currentYear = new Date().getFullYear();
+    // Les pages sont préparées à l'avance : l'année est ajoutée dans le navigateur, sinon elle diffère après le Nouvel An.
+    const currentYear = useSyncExternalStore(noSubscription, () => new Date().getFullYear(), () => null);
     const pathname = usePathname();
     return (
         <footer className="w-full bg-slate-50 text-slate-500">
