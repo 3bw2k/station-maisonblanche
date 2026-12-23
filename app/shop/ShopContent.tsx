@@ -14,11 +14,7 @@ export default function ShopContent() {
             <div className="container mx-auto px-6 max-w-7xl">
 
                 {/* --- HEADER SIMPLE (Aligné avec les autres pages) --- */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="max-w-3xl mb-12"
+                <div className="hero-up max-w-3xl mb-12"
                 >
                     <h1 className="text-4xl md:text-6xl font-medium text-[--color-brand-dark] tracking-tight mb-6">
                         Bien plus qu&apos;une <span className="text-orange-500">simple station.</span>
@@ -26,15 +22,13 @@ export default function ShopContent() {
                     <p className="text-xl text-slate-500 leading-relaxed">
                         Faites le plein de bons produits. Notre shop vous accueille tous les jours pour vos courses d&apos;appoint, vos envies gourmandes et le dépannage auto.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* --- ARRIVAGE EXCLUSIF : CHIPS ZWEIFEL AROMAT --- */}
-                <motion.section
+                <section
                     id="zweifel"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.1 }}
-                    className="mb-14 scroll-mt-28 bg-gradient-to-br from-amber-500 via-orange-500 to-orange-600 rounded-[2rem] p-6 sm:p-8 md:py-7 md:px-10 text-white shadow-xl shadow-orange-500/15 relative overflow-hidden"
+                    style={{ animationDelay: '100ms' }}
+                    className="hero-up mb-14 scroll-mt-28 bg-gradient-to-br from-amber-500 via-orange-500 to-orange-600 rounded-[2rem] p-6 sm:p-8 md:py-7 md:px-10 text-white shadow-xl shadow-orange-500/15 relative overflow-hidden"
                 >
                     {/* Effets lumineux subtils en arrière-plan */}
                     <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
@@ -96,7 +90,7 @@ export default function ShopContent() {
                             </div>
                         </div>
                     </div>
-                </motion.section>
+                </section>
 
                 {/* --- GRILLE BENTO SHOP (3 colonnes x 4 rangées) --- */}
                 <motion.div

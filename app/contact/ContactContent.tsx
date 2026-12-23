@@ -1,14 +1,8 @@
 'use client';
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Phone, Mail, Wrench, ArrowRight, UserPlus, QrCode, Download, MapPin } from 'lucide-react';
 import Image from 'next/image';
 import QrCodeModal from '@/app/components/QrCodeModal';
-
-const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-};
 
 export default function ContactContent() {
     const [isQrOpen, setIsQrOpen] = useState<boolean>(false);
@@ -37,11 +31,7 @@ export default function ContactContent() {
             <div className="container mx-auto px-6 max-w-7xl">
 
                 {/* --- HEADER --- */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="max-w-3xl mb-12"
+                <div className="hero-up max-w-3xl mb-12"
                 >
                     <p className="text-orange-500 font-medium tracking-wide text-sm uppercase mb-3">Nous trouver</p>
                     <h1 className="text-4xl md:text-6xl font-medium text-[--color-brand-dark] tracking-tight mb-6">
@@ -50,22 +40,19 @@ export default function ContactContent() {
                     <p className="text-lg text-slate-500">
                         Passez nous voir à Chancy ou contactez-nous directement pour toute question.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* --- LAYOUT BENTO CONTACT --- */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                     {/* COLONNE GAUCHE : INFOS DIRECTES */}
-                    <motion.div
-                        className="flex flex-col gap-6"
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                        variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+                    <div
+                        style={{ animationDelay: '100ms' }}
+                        className="hero-up flex flex-col gap-6"
                     >
 
                         {/* Carte Contact Direct */}
-                        <motion.div variants={itemVariants} className="bg-white p-8 md:p-10 rounded-[2rem] shadow-sm border border-slate-200 flex-1">
+                        <div className="bg-white p-8 md:p-10 rounded-[2rem] shadow-sm border border-slate-200 flex-1">
                             <h3 className="text-xl font-medium text-[--color-brand-dark] mb-8">Nous contacter</h3>
 
                             <div className="flex items-center gap-5 mb-8">
@@ -89,10 +76,10 @@ export default function ContactContent() {
                                     </a>
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
 
                         {/* Carte de Visite Digitale (Bento Blanc & Orange) */}
-                        <motion.div variants={itemVariants} className="bg-white p-8 md:p-10 rounded-[2rem] shadow-sm border border-slate-200 flex-1 flex flex-col justify-between">
+                        <div className="bg-white p-8 md:p-10 rounded-[2rem] shadow-sm border border-slate-200 flex-1 flex flex-col justify-between">
                             <div>
                                 <div className="flex items-center gap-4 mb-6">
                                     <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-100 p-2.5 relative flex items-center justify-center shrink-0">
@@ -130,10 +117,10 @@ export default function ContactContent() {
                                     <span>Scanner avec votre téléphone</span>
                                 </button>
                             </div>
-                        </motion.div>
+                        </div>
 
                         {/* Carte Synergie Garage */}
-                        <motion.div variants={itemVariants} className="bg-white p-8 md:p-10 rounded-[2rem] shadow-sm border border-slate-200 flex-1 flex flex-col justify-between">
+                        <div className="bg-white p-8 md:p-10 rounded-[2rem] shadow-sm border border-slate-200 flex-1 flex flex-col justify-between">
                             <div>
                                 <div className="flex items-center gap-5 mb-8">
                                     <div className="bg-orange-50 w-12 h-12 flex items-center justify-center rounded-2xl shrink-0">
@@ -153,16 +140,14 @@ export default function ContactContent() {
                             >
                                 Garage Maison Blanche — réparation auto à Chancy <ArrowRight size={18} />
                             </a>
-                        </motion.div>
+                        </div>
 
-                    </motion.div>
+                    </div>
 
                     {/* COLONNE DROITE : LA CARTE */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="lg:col-span-2 h-[500px] lg:h-auto rounded-[2rem] overflow-hidden shadow-sm border border-slate-200 bg-white relative min-h-[500px]"
+                    <div
+                        style={{ animationDelay: '200ms' }}
+                        className="hero-up lg:col-span-2 h-[500px] lg:h-auto rounded-[2rem] overflow-hidden shadow-sm border border-slate-200 bg-white relative min-h-[500px]"
                     >
                         {/* OpenStreetMap, sans le pistage de Google. Le lien la recouvre : la page défile sans être retenue par la carte. */}
                         <iframe
@@ -186,7 +171,7 @@ export default function ContactContent() {
                                 Ouvrir dans Google Maps
                             </span>
                         </a>
-                    </motion.div>
+                    </div>
 
                 </div>
             </div>

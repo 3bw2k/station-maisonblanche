@@ -12,11 +12,7 @@ export default function ServicesContent() {
             <div className="container mx-auto px-6 max-w-7xl">
 
                 {/* En-tête de la page */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="max-w-3xl mb-20"
+                <div className="hero-up max-w-3xl mb-20"
                 >
                     <h1 className="text-4xl md:text-6xl font-medium text-[--color-brand-dark] tracking-tight mb-6">
                         Tous nos services <span className="text-orange-500">au même endroit.</span>
@@ -24,17 +20,15 @@ export default function ServicesContent() {
                     <p className="text-xl text-slate-500">
                         De l&apos;essence 24/24 au café du matin, découvrez tout ce que la Station-Service Maison-Blanche met à votre disposition à Chancy.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* --- BLOCS ALTERNÉS POUR LES PILIERS --- */}
                 <div className="space-y-24">
 
                     {/* 1. Carburants */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+                    <div
+                        style={{ animationDelay: '150ms' }}
+                        className="hero-up grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
                     >
                         <div className="relative h-[400px] lg:h-[500px] rounded-3xl overflow-hidden shadow-sm">
                             <Image src={pompes} alt="Pompes à essence Shell V-Power et diesel à la Station-Service Maison-Blanche, Chancy, Genève" fill className="object-cover" priority />
@@ -48,7 +42,7 @@ export default function ServicesContent() {
                                 Profitez de la qualité des carburants Shell à toute heure. Nos pompes sont équipées de terminaux de paiement par carte de dernière génération pour un service rapide et sécurisé, même en dehors des heures d&apos;ouverture du shop.
                             </p>
                         </div>
-                    </motion.div>
+                    </div>
 
                     {/* 2. Le Shop (Image à droite sur desktop) */}
                     <motion.div
