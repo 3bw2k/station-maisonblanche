@@ -85,7 +85,7 @@ function HolidayStrip() {
     return (
         <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-8">
             <p className="font-bold text-xs lg:text-sm">Horaires des fêtes au shop</p>
-            <ul className="flex justify-center divide-x divide-white/40">
+            <ul className="flex justify-center">
                 {HOLIDAYS.map((day) => (
                     <li key={day.date} className="flex flex-col lg:flex-row items-center lg:gap-2 px-3 min-[360px]:px-4 lg:px-6 whitespace-nowrap">
                         <span className="text-xs lg:text-sm text-orange-50">{day.short}</span>
@@ -129,7 +129,7 @@ export default function SeasonalBanner() {
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: 'easeInOut' }}
-                    className={`overflow-hidden relative z-50 select-none ${HOLIDAYS.length ? 'bg-orange-700 text-white' : 'bg-gradient-to-r from-stone-900 via-orange-950 to-stone-900 text-amber-100 border-t border-orange-500/25 shadow-md'}`}
+                    className={`overflow-hidden relative z-50 select-none ${HOLIDAYS.length ? 'bg-[var(--color-brand-orange)] text-white' : 'bg-gradient-to-r from-stone-900 via-orange-950 to-stone-900 text-amber-100 border-t border-orange-500/25 shadow-md'}`}
                     aria-label={HOLIDAYS.length ? 'Horaires des fêtes' : ANNOUNCEMENT.ariaLabel}
                 >
                     {HOLIDAYS.length ? <HolidayStrip /> : (
