@@ -1,5 +1,16 @@
 import { holidayDays } from '@/lib/holiday-hours';
 
+const address = {
+    "@type": "PostalAddress",
+    streetAddress: "Route de Chancy 500",
+    addressLocality: "Chancy",
+    postalCode: "1284",
+    addressRegion: "Genève",
+    addressCountry: "CH",
+};
+
+const everyDay = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
 export default function JsonLd() {
     const gasStationSchema = {
         "@context": "https://schema.org",
@@ -16,20 +27,14 @@ export default function JsonLd() {
         priceRange: "€€",
         currenciesAccepted: "CHF, EUR",
         paymentAccepted: "Cartes bancaires, TWINT, Espèces",
-        address: {
-            "@type": "PostalAddress",
-            streetAddress: "Route de Chancy 500",
-            addressLocality: "Chancy",
-            postalCode: "1284",
-            addressRegion: "Genève",
-            addressCountry: "CH",
-        },
+        address,
         geo: {
             "@type": "GeoCoordinates",
             latitude: 46.1567,
             longitude: 5.9874,
         },
         hasMap: "https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6",
+        // Horaires de la station = ceux du shop. Pompes et lavage ont les leurs, dans « department ».
         openingHoursSpecification: [
             {
                 "@type": "OpeningHoursSpecification",
@@ -52,36 +57,6 @@ export default function JsonLd() {
                 closes: "20:30",
                 description: "Shop / Épicerie",
             },
-            {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                    "Sunday",
-                ],
-                opens: "00:00",
-                closes: "23:59",
-                description: "Pompes à carburant (24/24)",
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                    "Sunday",
-                ],
-                opens: "06:00",
-                closes: "22:00",
-                description: "Centre de lavage",
-            },
         ],
         // Jours de fête (voir lib/holiday-hours.ts) : priment sur les horaires ci-dessus aux dates indiquées.
         specialOpeningHoursSpecification: holidayDays.map((day) => ({
@@ -101,19 +76,36 @@ export default function JsonLd() {
         },
         department: [
             {
+                "@type": "GasStation",
+                name: "Station-Service Maison-Blanche – Pompes Shell",
+                url: "https://station-maisonblanche.ch/services",
+                address,
+                openingHoursSpecification: {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: everyDay,
+                    opens: "00:00",
+                    closes: "23:59",
+                },
+            },
+            {
+                "@type": "AutoWash",
+                name: "Station-Service Maison-Blanche – Lavage",
+                url: "https://station-maisonblanche.ch/lavage",
+                address,
+                openingHoursSpecification: {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: everyDay,
+                    opens: "06:00",
+                    closes: "22:00",
+                },
+            },
+            {
                 "@type": "AutoRepair",
                 name: "Garage Maison Blanche",
                 url: "https://garage-maisonblanche.ch",
                 description:
                     "Garage automobile multimarques attenant à la station. Révisions, mécanique générale, pneus et réparations. Même propriétaire que la Station-Service Maison-Blanche.",
-                address: {
-                    "@type": "PostalAddress",
-                    streetAddress: "Route de Chancy 500",
-                    addressLocality: "Chancy",
-                    postalCode: "1284",
-                    addressRegion: "Genève",
-                    addressCountry: "CH",
-                },
+                address,
             },
         ],
         hasOfferCatalog: {
