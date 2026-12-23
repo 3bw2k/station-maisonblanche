@@ -36,8 +36,12 @@ export function upcomingHolidayDays(now: Date = new Date()): HolidayDay[] {
     return holidayDays.filter((day) => day.date >= today);
 }
 
+/** « 08:00 » → « 8h », « 20:30 » → « 20h30 » */
+export function hourLabel(time: string): string {
+    return time.replace(/^0/, '').replace(':00', 'h').replace(':', 'h');
+}
+
 /** « 8h à 20h », « 8h à 20h30 » */
 export function shortRange({ opens, closes }: HolidayDay): string {
-    const hour = (time: string) => time.replace(/^0/, '').replace(':00', 'h').replace(':', 'h');
-    return `${hour(opens)} à ${hour(closes)}`;
+    return `${hourLabel(opens)} à ${hourLabel(closes)}`;
 }

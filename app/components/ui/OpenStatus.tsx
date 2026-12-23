@@ -1,64 +1,51 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useSyncExternalStore } from 'react';
+import { holidayDays, hourLabel } from '@/lib/holiday-hours';
 
-const OpenStatus = () => {
-    const [isOpen, setIsOpen] = useState<boolean | null>(null);
-    const [todayHours, setTodayHours] = useState('');
+/*
+ * Shop ouvert ou fermé, à l'heure de Genève (et non à celle du visiteur).
+ * Il ne s'agit que du shop : les pompes, elles, fonctionnent 24h/24.
+ */
 
-    useEffect(() => {
-        const checkStatus = () => {
-            // Heure de la station, pas celle du visiteur
-            const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Zurich' }));
-            const day = now.getDay();
-            const hour = now.getHours();
-            const minutes = now.getMinutes();
-            const currentTimeInMinutes = hour * 60 + minutes;
+/** Horaires habituels : dimanche, puis lundi à samedi. Les jours de fête passent avant (lib/holiday-hours.ts). */
+const USUAL_OPENS = ['07:30', '06:00', '06:00', '06:00', '06:00', '06:00', '07:00'];
+const USUAL_CLOSES = '20:30';
 
-            // Station-Service Maison-Blanche Shop : Lun-Ven 06:00, Sam 07:00, Dim 07:30 — Fermeture 20:30
-            let openTime = 6 * 60; // Lun-Ven 06:00
-            if (day === 6) openTime = 7 * 60; // Samedi 07:00
-            else if (day === 0) openTime = 7 * 60 + 30; // Dimanche 07:30
+/** Ouverture et fermeture d'un jour donné (AAAA-MM-JJ). */
+function hoursOf(date: string) {
+    const holiday = holidayDays.find((day) => day.date === date);
+    return holiday ?? { opens: USUAL_OPENS[new Date(`${date}T12:00:00Z`).getUTCDay()], closes: USUAL_CLOSES };
+}
 
-            const closeTime = 20 * 60 + 30; // 20:30
+function shopStatus(now: Date = new Date()): string {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(now);
+    const part = (type: string) => parts.find((p) => p.type === type)!.value;
+    const date = `${part('year')}-${part('month')}-${part('day')}`;
+    const time = `${part('hour')}:${part('minute')}`;
+    const { opens, closes } = hoursOf(date);
 
-            const open = currentTimeInMinutes >= openTime && currentTimeInMinutes < closeTime;
-            setIsOpen(open);
-            setTodayHours(`${String(Math.floor(openTime / 60)).padStart(2, '0')}:${String(openTime % 60).padStart(2, '0')}–20:30`);
-        };
+    // Les heures « HH:MM » se comparent comme du texte.
+    if (time < opens) return `Shop fermé, ouvre à ${hourLabel(opens)}`;
+    if (time < closes) return `Shop ouvert jusqu’à ${hourLabel(closes)}`;
+    const tomorrow = new Date(Date.parse(`${date}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+    return `Shop fermé, ouvre demain à ${hourLabel(hoursOf(tomorrow).opens)}`;
+}
 
-        checkStatus();
-        const interval = setInterval(checkStatus, 60000);
-        return () => clearInterval(interval);
-    }, []);
-
-    if (isOpen === null) return null;
-
-    return (
-        <div className="flex items-center space-x-2.5 bg-gray-50/50 border border-gray-100 rounded-full px-4 py-1.5 shadow-sm">
-            <div className="relative flex h-2.5 w-2.5">
-                <motion.span
-                    animate={{ scale: [1, 1.5, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${isOpen ? 'bg-emerald-400' : 'bg-rose-400'
-                        }`}
-                />
-                <span
-                    className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isOpen ? 'bg-emerald-500' : 'bg-rose-500'
-                        }`}
-                />
-            </div>
-            <span className={`text-sm font-bold tracking-wide transition-colors ${isOpen ? 'text-emerald-700' : 'text-rose-700'
-                }`}>
-                {isOpen ? 'OUVERT' : 'FERMÉ'}
-            </span>
-            <div className="h-3 w-px bg-gray-200 mx-1" />
-            <span className="text-[11px] font-medium text-gray-400 font-mono">
-                {todayHours}
-            </span>
-        </div>
-    );
+const everyHalfMinute = (refresh: () => void) => {
+    const timer = setInterval(refresh, 30_000);
+    return () => clearInterval(timer);
 };
 
-export default OpenStatus;
+export default function OpenStatus() {
+    // Rien à la préparation de la page : l'heure est celle de la visite. La ligne est réservée pour ne rien décaler.
+    const status = useSyncExternalStore(everyHalfMinute, () => shopStatus(), () => '');
+    const open = status.startsWith('Shop ouvert');
+
+    return (
+        <span className="flex h-4 items-center gap-1.5 whitespace-nowrap text-xs font-normal text-gray-600">
+            {status && <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${open ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />}
+            {status}
+        </span>
+    );
+}

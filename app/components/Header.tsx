@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { links } from "@/lib/data";
 import Image from "next/image";
 import SeasonalBanner from "./SeasonalBanner";
+import OpenStatus from "./ui/OpenStatus";
 
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
@@ -33,8 +34,11 @@ export default function Header() {
                                         className="object-contain"
                                     />
                                 </div>
-                                <span className="hidden sm:block">Station-Service Maison-Blanche</span>
-                                <span className="sm:hidden min-w-0 truncate text-[length:clamp(12px,calc(6.4vw_-_8.5px),20px)]">Station-Service Maison-Blanche</span>
+                                <span className="flex min-w-0 flex-col">
+                                    <span className="hidden sm:block">Station-Service Maison-Blanche</span>
+                                    <span className="sm:hidden truncate text-[length:clamp(12px,calc(6.4vw_-_8.5px),20px)]">Station-Service Maison-Blanche</span>
+                                    <OpenStatus />
+                                </span>
                             </Link>
                         </div>
 
@@ -54,10 +58,6 @@ export default function Header() {
 
                         {/* Section 3: CTA à droite */}
                         <div className="flex items-center space-x-4">
-                            {/* <div className="hidden sm:block">
-                                <OpenStatus />
-                            </div> */}
-
                             {/* <ModernButton
                                 href="/contact"
                                 size="sm"
@@ -120,10 +120,6 @@ export default function Header() {
                                         {link.highlight && <span aria-hidden="true" className="ml-1.5 inline-block h-2 w-2 rounded-full bg-orange-500 align-middle" />}
                                     </Link>
                                 ))}
-                                {/* OpenStatus in mobile menu since it's hidden in header for mobile */}
-                                {/* <div className="pt-2 border-t border-gray-100">
-                                    <OpenStatus />
-                                </div> */}
                             </div>
                         </motion.div>
                     )}
