@@ -80,21 +80,20 @@ function getAnnouncement(): Announcement {
 const ANNOUNCEMENT = getAnnouncement();
 const HOLIDAYS = upcomingHolidayDays();
 
-/** Un jour = une date et ses heures, bien séparées. Petit écran : titre puis colonnes ; grand écran : une seule ligne. */
+/** « 25 déc. et 1er janv. de 8h à 20h, 31 déc. de 8h à 20h30 » : les jours aux mêmes heures sont réunis. */
+function holidaySummary() {
+    const byRange = new Map<string, string[]>();
+    for (const day of HOLIDAYS) byRange.set(shortRange(day), [...(byRange.get(shortRange(day)) ?? []), day.short]);
+    const list = new Intl.ListFormat('fr', { type: 'conjunction' });
+    return [...byRange].map(([range, dates]) => `${list.format(dates)} de ${range}`).join(', ');
+}
+
+/** Même forme que sur le site du garage : deux lignes sur mobile, une seule sur grand écran. */
 function HolidayStrip() {
     return (
-        <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-8">
-            <p className="font-semibold text-orange-300 text-xs lg:text-sm">
-                <span aria-hidden="true">🎄 </span>Horaires des fêtes au shop
-            </p>
-            <ul className="flex justify-center divide-x divide-white/25">
-                {HOLIDAYS.map((day) => (
-                    <li key={day.date} className="flex flex-col lg:flex-row items-center lg:gap-2 px-3 min-[360px]:px-4 lg:px-6 whitespace-nowrap">
-                        <span className="text-xs lg:text-sm text-amber-100/90">{day.short}</span>
-                        <span className="text-sm font-bold text-white">{shortRange(day)}</span>
-                    </li>
-                ))}
-            </ul>
+        <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center lg:gap-3 text-center">
+            <p className="text-sm font-bold">Shop ouvert pendant les fêtes</p>
+            <p className="text-xs lg:text-sm text-orange-50">{holidaySummary()}</p>
         </div>
     );
 }
@@ -131,7 +130,7 @@ export default function SeasonalBanner() {
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: 'easeInOut' }}
-                    className="overflow-hidden bg-gradient-to-r from-stone-900 via-orange-950 to-stone-900 text-amber-100 border-t border-orange-500/25 shadow-md relative z-50 select-none"
+                    className={`overflow-hidden relative z-50 select-none ${HOLIDAYS.length ? 'bg-orange-700 text-white' : 'bg-gradient-to-r from-stone-900 via-orange-950 to-stone-900 text-amber-100 border-t border-orange-500/25 shadow-md'}`}
                     aria-label={HOLIDAYS.length ? 'Horaires des fêtes' : ANNOUNCEMENT.ariaLabel}
                 >
                     {HOLIDAYS.length ? <HolidayStrip /> : (
