@@ -26,10 +26,10 @@ function shopStatus(now: Date = new Date()): string {
     const { opens, closes } = hoursOf(date);
 
     // Les heures « HH:MM » se comparent comme du texte.
-    if (time < opens) return `Ouvre à ${hourLabel(opens)}`;
+    if (time < opens) return `Le shop ouvre à ${hourLabel(opens)}`;
     if (time < closes) return `Shop ouvert jusqu’à ${hourLabel(closes)}`;
     const tomorrow = new Date(Date.parse(`${date}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
-    return `Ouvre demain à ${hourLabel(hoursOf(tomorrow).opens)}`;
+    return `Le shop ouvre demain à ${hourLabel(hoursOf(tomorrow).opens)}`;
 }
 
 const everyHalfMinute = (refresh: () => void) => {
