@@ -151,7 +151,8 @@ export default function Snowfall() {
         const setup = () => {
             width = window.innerWidth;
             height = window.innerHeight;
-            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            // 1,5 suffit à des flocons doux, et fait presque moitié moins de pixels à redessiner qu'à 2
+            const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
             canvas.width = Math.round(width * ratio);
             canvas.height = Math.round(height * ratio);
             ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -163,13 +164,16 @@ export default function Snowfall() {
         };
 
         const frame = (now: number) => {
+            frameId = requestAnimationFrame(frame);
+            // 30 images par seconde suffisent à une chute lente, et ménagent la batterie des téléphones
+            if (now - last < 1000 / 30 - 4) return;
             const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
             last = now;
             const t = now / 1000;
             const quiet = calm.matches;
             // Vent : quelques ondes lentes superposées, pour des rafales jamais tout à fait identiques
             const wind = quiet ? 0 : 11 * Math.sin(t * 0.09) + 7 * Math.sin(t * 0.23 + 1.7) + 3 * Math.sin(t * 0.61);
-            const scrolled = quiet ? 0 : Math.max(-70, Math.min(70, window.scrollY - lastScroll));
+            const scrolled = quiet ? 0 : Math.max(-140, Math.min(140, window.scrollY - lastScroll));
             lastScroll = window.scrollY;
             const fadeIn = Math.min(1, (now - born) / 1800);
             const speed = quiet ? 0.5 : 1;
@@ -205,7 +209,6 @@ export default function Snowfall() {
                 }
             }
             ctx.globalAlpha = 1;
-            frameId = requestAnimationFrame(frame);
         };
 
         setup();
