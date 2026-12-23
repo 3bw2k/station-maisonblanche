@@ -53,8 +53,7 @@ export default function MentionsLegalesPage() {
                                 3. Hébergement
                             </h2>
                             <p>
-                                L'hébergement du site est assuré dans un environnement sécurisé.
-                                Pour toute information concernant l'hébergement, veuillez nous contacter directement via les coordonnées figurant ci-dessus.
+                                Le site est hébergé par Vercel Inc. (États-Unis).
                             </p>
                         </section>
 
@@ -74,6 +73,12 @@ export default function MentionsLegalesPage() {
                             </h2>
                             <p>
                                 Aucune donnée personnelle n'est collectée à votre insu sur le site. Les seules informations que nous pouvons être amenés à traiter sont celles que vous nous communiquez volontairement (par exemple via e-mail). Elles sont utilisées uniquement pour répondre à vos demandes et ne sont jamais cédées à des tiers.
+                            </p>
+                            <p className="mt-3">
+                                Comme tout hébergeur, Vercel traite des données techniques de connexion, dont l'adresse IP. La carte de la page Contact
+                                est fournie par OpenStreetMap : en ouvrant cette page, votre navigateur se connecte aux serveurs de la fondation
+                                OpenStreetMap, qui reçoivent également votre adresse IP. Les liens vers Google Maps mènent à un service de Google, soumis
+                                à ses propres règles de confidentialité.
                             </p>
                         </section>
                     </div>

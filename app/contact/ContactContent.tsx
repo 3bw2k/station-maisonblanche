@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, Wrench, ArrowRight, UserPlus, QrCode, Download } from 'lucide-react';
+import { Phone, Mail, Wrench, ArrowRight, UserPlus, QrCode, Download, MapPin } from 'lucide-react';
 import Image from 'next/image';
 import QrCodeModal from '@/app/components/QrCodeModal';
 
@@ -157,24 +157,32 @@ export default function ContactContent() {
 
                     </motion.div>
 
-                    {/* COLONNE DROITE : LA CARTE GOOGLE MAPS */}
+                    {/* COLONNE DROITE : LA CARTE */}
                     <motion.div
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="lg:col-span-2 h-[500px] lg:h-auto rounded-[2rem] overflow-hidden shadow-sm border border-slate-200 bg-white relative min-h-[500px]"
                     >
+                        {/* OpenStreetMap : la carte s'affiche sans les cookies ni le pistage de Google */}
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2763.7014972910897!2d5.987427575994064!3d46.156689886969644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c87fabc861e13%3A0x2e523f818adbbf7!2sStation%20Maison%20Blanche%20SA!5e0!3m2!1sfr!2sit!4v1775029984316!5m2!1sfr!2sit"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=5.98243%2C46.15419%2C5.99243%2C46.15919&layer=mapnik&marker=46.15669%2C5.98743"
                             width="100%"
                             height="100%"
                             style={{ border: 0 }}
-                            allowFullScreen={true}
                             loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
-                            title="Station-Service Maison-Blanche SA — Route de Chancy 500, 1284 Chancy, Genève"
+                            title="Carte : Station-Service Maison-Blanche SA, Route de Chancy 500, 1284 Chancy, Genève"
                             className="absolute inset-0"
                         ></iframe>
+                        <a
+                            href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary absolute right-4 top-4 shadow-lg"
+                        >
+                            <MapPin size={18} />
+                            Ouvrir dans Google Maps
+                        </a>
                     </motion.div>
 
                 </div>
