@@ -164,13 +164,14 @@ export default function ContactContent() {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="lg:col-span-2 h-[500px] lg:h-auto rounded-[2rem] overflow-hidden shadow-sm border border-slate-200 bg-white relative min-h-[500px]"
                     >
-                        {/* OpenStreetMap : la carte s'affiche sans les cookies ni le pistage de Google */}
+                        {/* OpenStreetMap, sans le pistage de Google. Le lien la recouvre : la page défile sans être retenue par la carte. */}
                         <iframe
                             src="https://www.openstreetmap.org/export/embed.html?bbox=5.98243%2C46.15419%2C5.99243%2C46.15919&layer=mapnik&marker=46.15669%2C5.98743"
                             width="100%"
                             height="100%"
                             style={{ border: 0 }}
                             loading="lazy"
+                            tabIndex={-1}
                             title="Carte : Station-Service Maison-Blanche SA, Route de Chancy 500, 1284 Chancy, Genève"
                             className="absolute inset-0"
                         ></iframe>
@@ -178,10 +179,12 @@ export default function ContactContent() {
                             href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-primary absolute right-4 top-4 shadow-lg"
+                            className="absolute inset-0 flex items-start justify-end p-4 rounded-[2rem] focus-visible:-outline-offset-4"
                         >
-                            <MapPin size={18} />
-                            Ouvrir dans Google Maps
+                            <span className="btn-primary shadow-lg">
+                                <MapPin size={18} />
+                                Ouvrir dans Google Maps
+                            </span>
                         </a>
                     </motion.div>
 
