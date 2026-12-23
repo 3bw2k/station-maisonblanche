@@ -80,20 +80,19 @@ function getAnnouncement(): Announcement {
 const ANNOUNCEMENT = getAnnouncement();
 const HOLIDAYS = upcomingHolidayDays();
 
-/** « 25 déc. et 1er janv. de 8h à 20h, 31 déc. de 8h à 20h30 » : les jours aux mêmes heures sont réunis. */
-function holidaySummary() {
-    const byRange = new Map<string, string[]>();
-    for (const day of HOLIDAYS) byRange.set(shortRange(day), [...(byRange.get(shortRange(day)) ?? []), day.short]);
-    const list = new Intl.ListFormat('fr', { type: 'conjunction' });
-    return [...byRange].map(([range, dates]) => `${list.format(dates)} de ${range}`).join(', ');
-}
-
-/** Même forme que sur le site du garage : deux lignes sur mobile, une seule sur grand écran. */
+/** Un jour = une date et ses heures, bien séparées. Petit écran : titre puis colonnes ; grand écran : une seule ligne. */
 function HolidayStrip() {
     return (
-        <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center lg:gap-3 text-center">
-            <p className="text-sm font-bold">Shop ouvert pendant les fêtes</p>
-            <p className="text-xs lg:text-sm text-orange-50">{holidaySummary()}</p>
+        <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-8">
+            <p className="font-bold text-xs lg:text-sm">Horaires des fêtes au shop</p>
+            <ul className="flex justify-center divide-x divide-white/40">
+                {HOLIDAYS.map((day) => (
+                    <li key={day.date} className="flex flex-col lg:flex-row items-center lg:gap-2 px-3 min-[360px]:px-4 lg:px-6 whitespace-nowrap">
+                        <span className="text-xs lg:text-sm text-orange-50">{day.short}</span>
+                        <span className="text-sm font-bold text-white">{shortRange(day)}</span>
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 }
