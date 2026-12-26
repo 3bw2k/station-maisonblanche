@@ -28,23 +28,32 @@ export default function ShopContent() {
                 <section
                     id="zweifel"
                     style={{ animationDelay: '100ms' }}
-                    className="hero-up mb-6 scroll-mt-28 bg-white rounded-[2rem] shadow-sm border border-slate-100 flex flex-col sm:flex-row overflow-hidden group"
+                    className="hero-up mb-14 scroll-mt-28 bg-orange-500 rounded-[2rem] p-6 sm:p-8 md:px-10 text-white flex flex-col md:flex-row md:items-center gap-6 md:gap-10"
                 >
-                    <div className="relative h-64 sm:h-80 sm:w-1/2 overflow-hidden shrink-0">
+                    <div className="flex-1">
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-[1.15] mb-3">
+                            Les chips Zweifel Aromat sont au shop
+                        </h2>
+                        <p className="text-lg mb-6">Vous les trouverez à côté des autres chips.</p>
+                        <a
+                            href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 bg-white text-orange-700 hover:bg-orange-50 font-semibold text-sm px-5 py-3 rounded-xl transition-colors"
+                        >
+                            <MapPin size={16} />
+                            Venir au shop
+                        </a>
+                    </div>
+                    <div className="relative w-full md:w-[400px] h-60 md:h-[300px] rounded-2xl overflow-hidden shrink-0">
                         <Image
                             src="/zweifel.jpeg"
                             alt="Chips Zweifel Aromat au shop de la Station-Service Maison-Blanche, Chancy"
                             fill
-                            className="object-cover object-[50%_39%] transition-transform duration-700 group-hover:scale-105"
-                            sizes="(max-width: 640px) 100vw, 50vw"
+                            className="object-cover object-center"
+                            sizes="(max-width: 768px) 100vw, 400px"
                             priority
                         />
-                    </div>
-                    <div className="p-6 md:px-10 flex-1 flex flex-col justify-center">
-                        <h2 className="text-2xl md:text-3xl font-medium text-[--color-brand-dark] mb-3">Chips Zweifel Aromat</h2>
-                        <p className="text-slate-500 text-sm md:text-base leading-relaxed">
-                            Vous les trouverez au shop, à côté des autres chips.
-                        </p>
                     </div>
                 </section>
 
