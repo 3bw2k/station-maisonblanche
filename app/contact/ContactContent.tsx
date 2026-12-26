@@ -151,7 +151,7 @@ export default function ContactContent() {
                     >
                         {/* OpenStreetMap, sans le pistage de Google. Le lien la recouvre : la page défile sans être retenue par la carte. */}
                         <iframe
-                            src="https://www.openstreetmap.org/export/embed.html?bbox=5.98243%2C46.15419%2C5.99243%2C46.15919&layer=mapnik&marker=46.15669%2C5.98743"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=5.98500%2C46.15419%2C5.99500%2C46.15919&layer=mapnik&marker=46.15669%2C5.99000"
                             width="100%"
                             height="100%"
                             style={{ border: 0 }}

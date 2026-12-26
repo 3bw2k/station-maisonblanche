@@ -31,7 +31,7 @@ export default function JsonLd() {
         geo: {
             "@type": "GeoCoordinates",
             latitude: 46.1567,
-            longitude: 5.9874,
+            longitude: 5.9900,
         },
         hasMap: "https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6",
         // Horaires de la station = ceux du shop. Pompes et lavage ont les leurs, dans « department ».
