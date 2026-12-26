@@ -30,7 +30,7 @@ export async function GET() {
             'URL;TYPE=Instagram:https://www.instagram.com/station_maisonblanche',
             'ADR;TYPE=WORK,POSTAL,PARCEL:;;Route de Chancy 500;Chancy;GE;1284;Suisse',
             'LABEL;TYPE=WORK,POSTAL,PARCEL:Route de Chancy 500\\n1284 Chancy\\nSuisse',
-            'GEO:46.1566898;5.9874275',
+            'GEO:46.1566862;5.9900025',
             'NOTE:Station-Service Maison-Blanche\\nShop: 7/7\\nCarburant: 24/24\\nLavage: 6h00 - 22h00',
         ];
 
