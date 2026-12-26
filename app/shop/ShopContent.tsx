@@ -24,6 +24,30 @@ export default function ShopContent() {
                     </p>
                 </div>
 
+                {/* --- CHIPS ZWEIFEL AROMAT --- */}
+                <section
+                    id="zweifel"
+                    style={{ animationDelay: '100ms' }}
+                    className="hero-up mb-6 scroll-mt-28 bg-white rounded-[2rem] shadow-sm border border-slate-100 flex flex-col sm:flex-row overflow-hidden group"
+                >
+                    <div className="relative h-64 sm:h-80 sm:w-1/2 overflow-hidden shrink-0">
+                        <Image
+                            src="/zweifel.jpeg"
+                            alt="Chips Zweifel Aromat au shop de la Station-Service Maison-Blanche, Chancy"
+                            fill
+                            className="object-cover object-[50%_39%] transition-transform duration-700 group-hover:scale-105"
+                            sizes="(max-width: 640px) 100vw, 50vw"
+                            priority
+                        />
+                    </div>
+                    <div className="p-6 md:px-10 flex-1 flex flex-col justify-center">
+                        <h2 className="text-2xl md:text-3xl font-medium text-[--color-brand-dark] mb-3">Chips Zweifel Aromat</h2>
+                        <p className="text-slate-500 text-sm md:text-base leading-relaxed">
+                            Vous les trouverez au shop, à côté des autres chips.
+                        </p>
+                    </div>
+                </section>
+
                 {/* --- GRILLE BENTO SHOP (3 colonnes x 4 rangées) --- */}
                 <motion.div
                     className="grid grid-cols-1 md:grid-cols-3 gap-6 md:auto-rows-[240px]"
