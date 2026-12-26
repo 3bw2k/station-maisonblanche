@@ -1,7 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { Coffee, CreditCard, ShoppingBag, HeartHandshake, MapPin, Sun, ArrowRight } from 'lucide-react';
+import { Coffee, CreditCard, ShoppingBag, HeartHandshake, MapPin, Sun } from 'lucide-react';
 
 const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -24,71 +24,36 @@ export default function ShopContent() {
                     </p>
                 </div>
 
-                {/* --- ARRIVAGE EXCLUSIF : CHIPS ZWEIFEL AROMAT --- */}
+                {/* --- CHIPS ZWEIFEL AROMAT --- */}
                 <section
                     id="zweifel"
                     style={{ animationDelay: '100ms' }}
-                    className="hero-up mb-14 scroll-mt-28 bg-gradient-to-br from-amber-500 via-orange-500 to-orange-600 rounded-[2rem] p-6 sm:p-8 md:py-7 md:px-10 text-white shadow-xl shadow-orange-500/15 relative overflow-hidden"
+                    className="hero-up mb-14 scroll-mt-28 bg-orange-500 rounded-[2rem] p-6 sm:p-8 md:px-10 text-white flex flex-col md:flex-row md:items-center gap-6 md:gap-10"
                 >
-                    {/* Effets lumineux subtils en arrière-plan */}
-                    <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-                    <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-amber-300/20 rounded-full blur-2xl pointer-events-none -mb-20" />
-
-                    <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
-                        {/* Colonne Gauche : Présentation */}
-                        <div className="flex-1 flex flex-col justify-center">
-                            {/* Badge Édition Limitée avec le logo officiel Zweifel */}
-                            <div className="mb-3">
-                                <span className="bg-white/20 backdrop-blur-md text-white text-xs uppercase tracking-wider font-bold px-3 py-1 rounded-full inline-flex items-center gap-2 shadow-xs border border-white/25">
-                                    <Image
-                                        src="/zweifel-logo.svg"
-                                        alt="Logo Zweifel"
-                                        width={18}
-                                        height={18}
-                                        className="rounded-full object-contain shrink-0"
-                                    />
-                                    <span>Édition Limitée</span>
-                                </span>
-                            </div>
-
-                            {/* Titre percutant */}
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3 leading-[1.15]">
-                                Les chips Zweifel « Aromat » sont de retour !
-                            </h2>
-
-                            {/* Description */}
-                            <p className="text-orange-50 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
-                                C&apos;est le grand retour du classique le plus attendu : l&apos;association culte des chips croustillantes Zweifel et de la saveur inimitable du Knorr Aromat. Retrouvez-les dès maintenant en exclusivité dans votre shop à Chancy !
-                            </p>
-
-                            {/* Action : Itinéraire vers la boutique */}
-                            <div>
-                                <a
-                                    href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 active:scale-98 font-semibold text-sm px-5 py-2.5 sm:py-3 rounded-xl shadow-lg transition-all"
-                                >
-                                    <MapPin size={16} />
-                                    <span>Venir au Shop (Chancy)</span>
-                                    <ArrowRight size={15} />
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* Colonne Droite : Visuel compact */}
-                        <div className="w-full lg:w-auto flex justify-center shrink-0">
-                            <div className="relative w-full max-w-xs sm:w-[280px] md:w-[320px] h-[220px] sm:h-[260px] md:h-[280px] rounded-2xl overflow-hidden shadow-xl border-2 sm:border-4 border-white/25 group">
-                                <Image
-                                    src="/zweifel.jpeg"
-                                    alt="Chips Zweifel Aromat en rayon au shop de la Station-Service Maison-Blanche à Chancy"
-                                    fill
-                                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                                    sizes="(max-width: 768px) 100vw, 320px"
-                                    priority
-                                />
-                            </div>
-                        </div>
+                    <div className="flex-1">
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-[1.15] mb-3">
+                            Les chips Zweifel Aromat sont au shop
+                        </h2>
+                        <p className="text-lg mb-6">Vous les trouverez à côté des autres chips.</p>
+                        <a
+                            href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 bg-white text-orange-700 hover:bg-orange-50 font-semibold text-sm px-5 py-3 rounded-xl transition-colors"
+                        >
+                            <MapPin size={16} />
+                            Venir au shop
+                        </a>
+                    </div>
+                    <div className="relative w-full md:w-[400px] h-60 md:h-[300px] rounded-2xl overflow-hidden shrink-0">
+                        <Image
+                            src="/zweifel.jpeg"
+                            alt="Chips Zweifel Aromat au shop de la Station-Service Maison-Blanche, Chancy"
+                            fill
+                            className="object-cover object-center"
+                            sizes="(max-width: 768px) 100vw, 400px"
+                            priority
+                        />
                     </div>
                 </section>
 
