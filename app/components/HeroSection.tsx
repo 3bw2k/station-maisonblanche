@@ -1,7 +1,25 @@
+'use client';
+
+import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
-import NewYearNote from './NewYearNote';
+import { isNewYearHome } from '@/lib/new-year';
+
+const everyHalfMinute = (refresh: () => void) => {
+    const timer = setInterval(refresh, 30_000);
+    return () => clearInterval(timer);
+};
+
+/** Mot orange souligné du titre. */
+function Highlight({ children }: { children: React.ReactNode }) {
+    return (
+        <span className="relative inline-block">
+            <span className="relative z-10 text-orange-500">{children}</span>
+            <span aria-hidden className="absolute bottom-1 left-0 w-full h-3 bg-orange-100 rounded-sm-z-0" />
+        </span>
+    );
+}
 
 const stats = [
     { value: '24/24', label: 'Carburant disponible' },
@@ -17,7 +35,10 @@ const stats = [
  * puis le titre, le texte, les boutons et les chiffres clés, comme sur grand écran. L'ordre dans le
  * code reste « texte puis photo » (lecture, SEO) : seul l'ordre visuel change (`order-first`).
  */
-export default function HeroSection({ winter, newYearNote }: { winter: boolean; newYearNote: boolean }) {
+export default function HeroSection({ winter, newYearAtRender }: { winter: boolean; newYearAtRender: boolean }) {
+    // Accueil du réveillon (lib/new-year.ts). Une page gardée en mémoire se corrige dès l'ouverture.
+    const newYear = useSyncExternalStore(everyHalfMinute, isNewYearHome, () => newYearAtRender);
+
     return (
         <section className="relative pt-0 lg:pt-24 pb-12 lg:pb-20 overflow-hidden bg-white">
             {/* Dégradé chaleureux d'automne subtil */}
@@ -33,25 +54,23 @@ export default function HeroSection({ winter, newYearNote }: { winter: boolean; 
                             style={{ animationDelay: '50ms' }}
                             className="hero-up text-4xl md:text-6xl font-medium text-[--color-brand-dark] leading-[1.05] tracking-tight mb-6"
                         >
-                            Votre station{' '}
-                            <span className="relative inline-block">
-                                <span className="relative z-10 text-orange-500">service</span>
-                                <span
-                                    aria-hidden
-                                    className="absolute bottom-1 left-0 w-full h-3 bg-orange-100 rounded-sm-z-0"
-                                />
-                            </span>
-                            {' '}à Chancy.
+                            {newYear ? (
+                                <>Cotillons et <Highlight>confettis</Highlight> <span className="whitespace-nowrap">pour le 31.</span></>
+                            ) : (
+                                <>Votre station <Highlight>service</Highlight> à Chancy.</>
+                            )}
                         </h1>
 
                         <p
                             style={{ animationDelay: '150ms' }}
                             className="hero-up text-lg md:text-xl text-slate-500 max-w-lg mb-8 lg:mb-10 leading-relaxed"
                         >
-                            Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.
+                            {newYear ? (
+                                <>Passez au shop à Chancy, nous sommes ouverts jeudi jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
+                            ) : (
+                                <>Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
+                            )}
                         </p>
-
-                        <NewYearNote atRender={newYearNote} />
 
                         {/* CTAs : pleine largeur et empilés sur téléphone, côte à côte dès 640 px */}
                         <div
@@ -93,18 +112,24 @@ export default function HeroSection({ winter, newYearNote }: { winter: boolean; 
                     >
                         <div className="relative w-full overflow-hidden lg:rounded-2xl aspect-[4/3] sm:aspect-auto sm:h-[400px] md:h-[440px] lg:h-[520px] shadow-xl lg:shadow-2xl">
                             <Image
-                                src={winter ? '/shop-accueil-hiver.jpg' : '/shop-accueil.jpg'}
-                                alt="Shop et épicerie de proximité à la Station-Service Maison-Blanche, Chancy, Genève"
+                                src={newYear ? '/cotillons.jpg' : winter ? '/shop-accueil-hiver.jpg' : '/shop-accueil.jpg'}
+                                alt={
+                                    newYear
+                                        ? 'Cotillons, confettis et surprises au shop de la Station-Service Maison-Blanche, Chancy'
+                                        : 'Shop et épicerie de proximité à la Station-Service Maison-Blanche, Chancy, Genève'
+                                }
                                 fill
-                                className="object-cover hero-zoom"
+                                className={`object-cover hero-zoom ${newYear ? 'object-right' : ''}`}
                                 priority
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                             />
-                            {/* Badge de lieu (mobile/tablette) : même style que les badges sur photo du reste du site */}
-                            <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-md lg:hidden">
-                                <MapPin size={13} aria-hidden="true" />
-                                Chancy, Genève
-                            </div>
+                            {/* Badge de lieu (mobile/tablette) : même style que les badges sur photo du reste du site ; pas au réveillon, le texte dit déjà Chancy */}
+                            {!newYear && (
+                                <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-md lg:hidden">
+                                    <MapPin size={13} aria-hidden="true" />
+                                    Chancy, Genève
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
