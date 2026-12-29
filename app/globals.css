@@ -221,3 +221,10 @@ body {
 @media (min-width: 1024px), (prefers-reduced-motion: reduce) {
   .hero-zoom { animation: none; }
 }
+
+/* ─────────────────────────────────────────────
+   Réveillon : le chapeau tombe sur le toit du shop, un peu de travers
+───────────────────────────────────────────── */
+.party-hat { transform: translate(-50%, -100%) rotate(-7deg); transform-origin: 50% 100%; animation: party-hat 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) 0.35s backwards; }
+@keyframes party-hat { from { opacity: 0; transform: translate(-50%, -165%) rotate(9deg); } }
+@media (prefers-reduced-motion: reduce) { .party-hat { animation: none; } }

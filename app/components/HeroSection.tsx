@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
+import PartyHat from './PartyHat';
 import { isNewYearHome } from '@/lib/new-year';
 
 const everyHalfMinute = (refresh: () => void) => {
@@ -55,7 +56,7 @@ export default function HeroSection({ winter, newYearAtRender }: { winter: boole
                             className="hero-up text-4xl md:text-6xl font-medium text-[--color-brand-dark] leading-[1.05] tracking-tight mb-6"
                         >
                             {newYear ? (
-                                <>Cotillons et <Highlight>confettis</Highlight> <span className="whitespace-nowrap">pour le 31.</span></>
+                                <>Cotillons et <Highlight>confettis</Highlight> <span className="whitespace-nowrap">pour le réveillon.</span></>
                             ) : (
                                 <>Votre station <Highlight>service</Highlight> à Chancy.</>
                             )}
@@ -66,7 +67,7 @@ export default function HeroSection({ winter, newYearAtRender }: { winter: boole
                             className="hero-up text-lg md:text-xl text-slate-500 max-w-lg mb-8 lg:mb-10 leading-relaxed"
                         >
                             {newYear ? (
-                                <>Passez au shop à Chancy, nous sommes ouverts jeudi jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
+                                <>Passez au shop, nous sommes ouverts jeudi 31 décembre jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
                             ) : (
                                 <>Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
                             )}
@@ -112,24 +113,19 @@ export default function HeroSection({ winter, newYearAtRender }: { winter: boole
                     >
                         <div className="relative w-full overflow-hidden lg:rounded-2xl aspect-[4/3] sm:aspect-auto sm:h-[400px] md:h-[440px] lg:h-[520px] shadow-xl lg:shadow-2xl">
                             <Image
-                                src={newYear ? '/cotillons.jpg' : winter ? '/shop-accueil-hiver.jpg' : '/shop-accueil.jpg'}
-                                alt={
-                                    newYear
-                                        ? 'Cotillons, confettis et surprises au shop de la Station-Service Maison-Blanche, Chancy'
-                                        : 'Shop et épicerie de proximité à la Station-Service Maison-Blanche, Chancy, Genève'
-                                }
+                                src={winter ? '/shop-accueil-hiver.jpg' : '/shop-accueil.jpg'}
+                                alt="Shop et épicerie de proximité à la Station-Service Maison-Blanche, Chancy, Genève"
                                 fill
-                                className={`object-cover hero-zoom ${newYear ? 'object-right' : ''}`}
+                                className={`object-cover hero-zoom ${newYear ? 'object-top' : ''}`}
                                 priority
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                             />
-                            {/* Badge de lieu (mobile/tablette) : même style que les badges sur photo du reste du site ; pas au réveillon, le texte dit déjà Chancy */}
-                            {!newYear && (
-                                <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-md lg:hidden">
-                                    <MapPin size={13} aria-hidden="true" />
-                                    Chancy, Genève
-                                </div>
-                            )}
+                            {newYear && <PartyHat />}
+                            {/* Badge de lieu (mobile/tablette) : même style que les badges sur photo du reste du site */}
+                            <div className={`absolute top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-md lg:hidden ${newYear ? 'right-4' : 'left-4'}`}>
+                                <MapPin size={13} aria-hidden="true" />
+                                Chancy, Genève
+                            </div>
                         </div>
                     </div>
                 </div>
