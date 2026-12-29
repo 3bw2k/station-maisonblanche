@@ -2,13 +2,51 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Coffee, CreditCard, ShoppingBag, HeartHandshake, MapPin, Sun } from 'lucide-react';
+import { useNewYear } from '@/lib/use-new-year';
 
 const itemVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
 };
 
-export default function ShopContent() {
+export default function ShopContent({ newYearAtRender }: { newYearAtRender: boolean }) {
+    const newYear = useNewYear(newYearAtRender);
+
+    // Chips Zweifel Aromat
+    const zweifel = (
+        <section
+            id="zweifel"
+            style={{ animationDelay: '100ms' }}
+            className="hero-up mb-14 scroll-mt-28 bg-orange-500 rounded-[2rem] p-6 sm:p-8 md:px-10 text-white flex flex-col md:flex-row md:items-center gap-6 md:gap-10"
+        >
+            <div className="flex-1">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-[1.15] mb-3">
+                    Les chips Zweifel Aromat sont au shop
+                </h2>
+                <p className="text-lg mb-6">Vous les trouverez à côté des autres chips.</p>
+                <a
+                    href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-white text-orange-700 hover:bg-orange-50 font-semibold text-sm px-5 py-3 rounded-xl transition-colors"
+                >
+                    <MapPin size={16} />
+                    Venir au shop
+                </a>
+            </div>
+            <div className="relative w-full md:w-[400px] h-60 md:h-[300px] rounded-2xl overflow-hidden shrink-0">
+                <Image
+                    src="/zweifel.jpeg"
+                    alt="Chips Zweifel Aromat au shop de la Station-Service Maison-Blanche, Chancy"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    priority
+                />
+            </div>
+        </section>
+    );
+
     return (
         <main className="min-h-screen bg-slate-50 pt-20 sm:pt-24 md:pt-24 pb-24">
             <div className="container mx-auto px-6 max-w-7xl">
@@ -24,38 +62,42 @@ export default function ShopContent() {
                     </p>
                 </div>
 
-                {/* --- CHIPS ZWEIFEL AROMAT --- */}
-                <section
-                    id="zweifel"
-                    style={{ animationDelay: '100ms' }}
-                    className="hero-up mb-14 scroll-mt-28 bg-orange-500 rounded-[2rem] p-6 sm:p-8 md:px-10 text-white flex flex-col md:flex-row md:items-center gap-6 md:gap-10"
-                >
-                    <div className="flex-1">
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-[1.15] mb-3">
-                            Les chips Zweifel Aromat sont au shop
-                        </h2>
-                        <p className="text-lg mb-6">Vous les trouverez à côté des autres chips.</p>
-                        <a
-                            href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 bg-white text-orange-700 hover:bg-orange-50 font-semibold text-sm px-5 py-3 rounded-xl transition-colors"
-                        >
-                            <MapPin size={16} />
-                            Venir au shop
-                        </a>
-                    </div>
-                    <div className="relative w-full md:w-[400px] h-60 md:h-[300px] rounded-2xl overflow-hidden shrink-0">
-                        <Image
-                            src="/zweifel.jpeg"
-                            alt="Chips Zweifel Aromat au shop de la Station-Service Maison-Blanche, Chancy"
-                            fill
-                            className="object-cover object-center"
-                            sizes="(max-width: 768px) 100vw, 400px"
-                            priority
-                        />
-                    </div>
-                </section>
+                {newYear ? (
+                    /* --- RÉVEILLON (lib/new-year.ts) : même bloc que les chips, qui passent plus bas --- */
+                    <section
+                        id="reveillon"
+                        style={{ animationDelay: '100ms' }}
+                        className="hero-up mb-14 scroll-mt-48 lg:scroll-mt-44 bg-orange-500 rounded-[2rem] p-6 sm:p-8 md:px-10 text-white flex flex-col md:flex-row md:items-center gap-6 md:gap-10"
+                    >
+                        <div className="flex-1">
+                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-[1.15] mb-3">
+                                Confettis et surprises pour le réveillon
+                            </h2>
+                            <p className="text-lg mb-6">
+                                Il y a aussi des galettes des rois et des bouquets de bonbons. Nous sommes ouverts jeudi 31&nbsp;décembre de 8h à 20h30.
+                            </p>
+                            <a
+                                href="https://maps.app.goo.gl/WKU8p8fe4wCEhn2t6"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 bg-white text-orange-700 hover:bg-orange-50 font-semibold text-sm px-5 py-3 rounded-xl transition-colors"
+                            >
+                                <MapPin size={16} />
+                                Venir au shop
+                            </a>
+                        </div>
+                        <div className="relative w-full md:w-[400px] h-60 md:h-[300px] rounded-2xl overflow-hidden shrink-0">
+                            <Image
+                                src="/confettis-shop.jpg"
+                                alt="Confettis et surprises du réveillon au shop de la Station-Service Maison-Blanche, Chancy"
+                                fill
+                                className="object-cover object-center"
+                                sizes="(max-width: 768px) 100vw, 400px"
+                                priority
+                            />
+                        </div>
+                    </section>
+                ) : zweifel}
 
                 {/* --- GRILLE BENTO SHOP (3 colonnes x 4 rangées) --- */}
                 <motion.div
@@ -156,6 +198,8 @@ export default function ShopContent() {
                 </motion.div>
 
 
+
+                {newYear && <div className="mt-14">{zweifel}</div>}
 
                 {/* --- CTA FINAL --- */}
                 <motion.section

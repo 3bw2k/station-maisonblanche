@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import ShopContent from "./ShopContent";
+import { isNewYear } from "@/lib/new-year";
+
+// Refaite au plus une fois par heure : le bloc du réveillon s'en va sans remise en ligne.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
     title: "Le Shop — Épicerie ouverte 7/7 jusqu'à 20h30 à Chancy",
@@ -44,5 +48,5 @@ export const metadata: Metadata = {
 };
 
 export default function ShopPage() {
-    return <ShopContent />;
+    return <ShopContent newYearAtRender={isNewYear()} />;
 }

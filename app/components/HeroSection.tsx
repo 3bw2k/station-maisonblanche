@@ -1,16 +1,10 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
 import PartyHat from './PartyHat';
-import { isNewYearHome } from '@/lib/new-year';
-
-const everyHalfMinute = (refresh: () => void) => {
-    const timer = setInterval(refresh, 30_000);
-    return () => clearInterval(timer);
-};
+import { useNewYear } from '@/lib/use-new-year';
 
 const stats = [
     { value: '24/24', label: 'Carburant disponible' },
@@ -27,8 +21,7 @@ const stats = [
  * code reste « texte puis photo » (lecture, SEO) : seul l'ordre visuel change (`order-first`).
  */
 export default function HeroSection({ winter, newYearAtRender }: { winter: boolean; newYearAtRender: boolean }) {
-    // Accueil du réveillon (lib/new-year.ts). Une page gardée en mémoire se corrige dès l'ouverture.
-    const newYear = useSyncExternalStore(everyHalfMinute, isNewYearHome, () => newYearAtRender);
+    const newYear = useNewYear(newYearAtRender);
 
     return (
         <section className="relative pt-0 lg:pt-24 pb-12 lg:pb-20 overflow-hidden bg-white">
@@ -60,11 +53,7 @@ export default function HeroSection({ winter, newYearAtRender }: { winter: boole
                             style={{ animationDelay: '150ms' }}
                             className="hero-up text-lg md:text-xl text-slate-500 max-w-lg mb-8 lg:mb-10 leading-relaxed"
                         >
-                            {newYear ? (
-                                <>Pour le réveillon, vous trouverez confettis et surprises au shop, ouvert jeudi jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
-                            ) : (
-                                <>Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
-                            )}
+                            Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.
                         </p>
 
                         {/* CTAs : pleine largeur et empilés sur téléphone, côte à côte dès 640 px */}
