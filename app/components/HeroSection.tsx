@@ -1,6 +1,10 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
+import PartyHat from './PartyHat';
+import { useNewYear } from '@/lib/use-new-year';
 
 const stats = [
     { value: '24/24', label: 'Carburant disponible' },
@@ -16,7 +20,9 @@ const stats = [
  * puis le titre, le texte, les boutons et les chiffres clés, comme sur grand écran. L'ordre dans le
  * code reste « texte puis photo » (lecture, SEO) : seul l'ordre visuel change (`order-first`).
  */
-export default function HeroSection({ winter }: { winter: boolean }) {
+export default function HeroSection({ winter, newYearAtRender }: { winter: boolean; newYearAtRender: boolean }) {
+    const newYear = useNewYear(newYearAtRender);
+
     return (
         <section className="relative pt-0 lg:pt-24 pb-12 lg:pb-20 overflow-hidden bg-white">
             {/* Dégradé chaleureux d'automne subtil */}
@@ -93,12 +99,13 @@ export default function HeroSection({ winter }: { winter: boolean }) {
                                 src={winter ? '/shop-accueil-hiver.jpg' : '/shop-accueil.jpg'}
                                 alt="Shop et épicerie de proximité à la Station-Service Maison-Blanche, Chancy, Genève"
                                 fill
-                                className="object-cover hero-zoom"
+                                className={`object-cover hero-zoom ${newYear ? 'object-top' : ''}`}
                                 priority
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                             />
+                            {newYear && <PartyHat />}
                             {/* Badge de lieu (mobile/tablette) : même style que les badges sur photo du reste du site */}
-                            <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-md lg:hidden">
+                            <div className={`absolute top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-md lg:hidden ${newYear ? 'right-4' : 'left-4'}`}>
                                 <MapPin size={13} aria-hidden="true" />
                                 Chancy, Genève
                             </div>

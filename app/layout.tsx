@@ -6,6 +6,7 @@ import JsonLd from "@/app/components/JsonLd";
 import SeasonalSky from "@/app/components/SeasonalSky";
 import MobileContactBar from "@/app/components/MobileContactBar";
 import OfferCard from "@/app/components/OfferCard";
+import NewYearCard from "@/app/components/NewYearCard";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -114,6 +115,9 @@ export default function RootLayout({
 
         {/* Carte « offre en cours » : glisse dans le coin une fois par jour (voir lib/promotions.ts) */}
         <OfferCard />
+
+        {/* Carte du réveillon (voir lib/new-year.ts) */}
+        <NewYearCard />
 
         {/* Le Toast en bas à droite */}
         {/* <SummerHoursToast /> */}
