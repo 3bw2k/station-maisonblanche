@@ -12,16 +12,6 @@ const everyHalfMinute = (refresh: () => void) => {
     return () => clearInterval(timer);
 };
 
-/** Mot orange souligné du titre. */
-function Highlight({ children }: { children: React.ReactNode }) {
-    return (
-        <span className="relative inline-block">
-            <span className="relative z-10 text-orange-500">{children}</span>
-            <span aria-hidden className="absolute bottom-1 left-0 w-full h-3 bg-orange-100 rounded-sm-z-0" />
-        </span>
-    );
-}
-
 const stats = [
     { value: '24/24', label: 'Carburant disponible' },
     { value: '7/7', label: 'Shop ouvert' },
@@ -55,11 +45,15 @@ export default function HeroSection({ winter, newYearAtRender }: { winter: boole
                             style={{ animationDelay: '50ms' }}
                             className="hero-up text-4xl md:text-6xl font-medium text-[--color-brand-dark] leading-[1.05] tracking-tight mb-6"
                         >
-                            {newYear ? (
-                                <>Cotillons et <Highlight>confettis</Highlight> <span className="whitespace-nowrap">pour le réveillon.</span></>
-                            ) : (
-                                <>Votre station <Highlight>service</Highlight> à Chancy.</>
-                            )}
+                            Votre station{' '}
+                            <span className="relative inline-block">
+                                <span className="relative z-10 text-orange-500">service</span>
+                                <span
+                                    aria-hidden
+                                    className="absolute bottom-1 left-0 w-full h-3 bg-orange-100 rounded-sm-z-0"
+                                />
+                            </span>
+                            {' '}à Chancy.
                         </h1>
 
                         <p
@@ -67,7 +61,7 @@ export default function HeroSection({ winter, newYearAtRender }: { winter: boole
                             className="hero-up text-lg md:text-xl text-slate-500 max-w-lg mb-8 lg:mb-10 leading-relaxed"
                         >
                             {newYear ? (
-                                <>Passez au shop, nous sommes ouverts jeudi 31 décembre jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
+                                <>Pour le réveillon, vous trouverez confettis et surprises au shop, ouvert jeudi jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
                             ) : (
                                 <>Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.</>
                             )}
