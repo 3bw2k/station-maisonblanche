@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
+import NewYearNote from './NewYearNote';
 
 const stats = [
     { value: '24/24', label: 'Carburant disponible' },
@@ -16,7 +17,7 @@ const stats = [
  * puis le titre, le texte, les boutons et les chiffres clés, comme sur grand écran. L'ordre dans le
  * code reste « texte puis photo » (lecture, SEO) : seul l'ordre visuel change (`order-first`).
  */
-export default function HeroSection({ winter }: { winter: boolean }) {
+export default function HeroSection({ winter, newYearNote }: { winter: boolean; newYearNote: boolean }) {
     return (
         <section className="relative pt-0 lg:pt-24 pb-12 lg:pb-20 overflow-hidden bg-white">
             {/* Dégradé chaleureux d'automne subtil */}
@@ -49,6 +50,8 @@ export default function HeroSection({ winter }: { winter: boolean }) {
                         >
                             Épicerie de proximité, carburants Shell et lavage auto. Tout ce dont vous avez besoin, tous les jours jusqu’à <span className="text-orange-500 font-semibold">20h30</span>.
                         </p>
+
+                        <NewYearNote atRender={newYearNote} />
 
                         {/* CTAs : pleine largeur et empilés sur téléphone, côte à côte dès 640 px */}
                         <div
